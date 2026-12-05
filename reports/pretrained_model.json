@@ -1,0 +1,7 @@
+{
+  "repo": "distilbert/distilbert-base-uncased",
+  "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "license": "Apache-2.0",
+  "pretrained_only": true,
+  "source": "https://huggingface.co/distilbert/distilbert-base-uncased"
+}
