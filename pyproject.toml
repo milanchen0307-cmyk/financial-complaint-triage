@@ -1,0 +1,13 @@
+[project]
+name = "financial-complaint-triage"
+version = "0.1.0"
+description = "Selective prediction for financial complaint classification"
+requires-python = ">=3.11,<3.14"
+dependencies = ["numpy>=2,<3", "requests>=2.32,<3"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
