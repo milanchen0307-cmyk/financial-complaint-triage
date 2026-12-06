@@ -60,3 +60,11 @@ def test_provenance_hashes_exact_bytes_including_windows_newlines(tmp_path):
     path.write_bytes(json.dumps(obj,indent=2).replace('\n','\r\n').encode())
     _,_,provenance=load_tuning_splits(tmp_path)
     assert provenance['tuning_input_sha256']==hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_nll_preserves_small_true_class_probabilities_in_float32():
+    import numpy as np
+    from triage.tuning import probability_nll
+    p=np.array([[1e-9,1-1e-9],[.5,.5]],dtype=np.float32)
+    expected=-(np.log(1e-9)+np.log(.5))/2
+    assert probability_nll(p,np.array([0,1]))==pytest.approx(expected,abs=1e-6)

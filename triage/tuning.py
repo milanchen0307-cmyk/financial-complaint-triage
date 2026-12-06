@@ -6,6 +6,14 @@ import re
 import math
 
 
+def probability_nll(probabilities, targets):
+    """Match the training runner's explicit 1e-12 probability floor."""
+    import numpy as np
+    p=np.asarray(probabilities)
+    y=np.asarray(targets)
+    return float(-np.log(np.clip(p[np.arange(len(y)),y],1e-12,1)).mean())
+
+
 def load_tuning_splits(root):
     path=Path(root)/'data/processed/tuning_train_validation.json'
     payload=path.read_text(encoding='utf-8')
