@@ -29,7 +29,9 @@ def main():
     months = defaultdict(Counter)
     ids = set()
     duplicate_ids = 0
-    for path in sorted((root / 'data/raw').glob('CCDB_Export*.zip')):
+    archives = ['CCDB_Export_7_August_2024_through_October_2024.zip',
+                'CCDB_Export_8_November_2024_through_December_2024.zip']
+    for path in [root/'data/raw'/name for name in archives]:
         with zipfile.ZipFile(path) as archive:
             for name in archive.namelist():
                 if not name.endswith('.csv'):
@@ -77,6 +79,7 @@ def main():
     with output.open('w',encoding='utf-8') as f:
         for row in sorted(candidates,key=lambda x:(x['date'],x['id'])):
             f.write(json.dumps(row,ensure_ascii=False)+'\n')
+    (root/'reports').mkdir(exist_ok=True)
     (root/'reports/archive_audit.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
     print(json.dumps(summary,indent=2))
 

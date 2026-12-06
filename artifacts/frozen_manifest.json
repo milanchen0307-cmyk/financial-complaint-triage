@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "labels": [
+    "Advertising and marketing, including promotional offers",
+    "Closing your account",
+    "Fees or interest",
+    "Getting a credit card",
+    "Other features, terms, or problems",
+    "Problem when making payments",
+    "Problem with a purchase shown on your statement",
+    "Trouble using your card"
+  ],
+  "targets": [
+    "0.5",
+    "0.7",
+    "0.9"
+  ],
+  "source_freeze_sha256": "f0bfd91923654dc120e528c001ffc2e29c9a3a92811a8da9d957194ee52c5ba5",
+  "source_policies_sha256": "5cf2372af28972ebbbaeb44c303280e73e9cbc3802e7b56763c7487980364147",
+  "description": "Exact primary checkpoints and calibrated policies from the sealed chronological evaluation.",
+  "models": {
+    "tfidf_full": {
+      "title": "TF-IDF + logistic regression",
+      "path": "models/tfidf_full.joblib",
+      "max_length": null,
+      "selected_epoch": null,
+      "temperature": 0.5321545271469214,
+      "thresholds": {
+        "0.5": 0.74403345537798,
+        "0.7": 0.5443594188159875,
+        "0.9": 0.37119705733127234
+      }
+    },
+    "bilstm": {
+      "title": "BiLSTM",
+      "path": "models/bilstm/best.pt",
+      "max_length": 384,
+      "selected_epoch": 5,
+      "temperature": 1.0453053633647744,
+      "thresholds": {
+        "0.5": 0.6489270290484173,
+        "0.7": 0.49490005450749586,
+        "0.9": 0.3637800132050856
+      }
+    },
+    "transformer_tuned": {
+      "title": "DistilBERT",
+      "path": "models/validation_sweep/lr2e-5/best.pt",
+      "max_length": 384,
+      "selected_epoch": 6,
+      "temperature": 1.3444396805471295,
+      "thresholds": {
+        "0.5": 0.7766797963716459,
+        "0.7": 0.6269865379551898,
+        "0.9": 0.4281256625284842
+      }
+    }
+  },
+  "files": {
+    "models/tfidf_full.joblib": "3c0eeb6c31e09df592d531eaba2fde50bf8207004ec8cccf53dd1254cc1a94dd",
+    "models/bilstm/best.pt": "7bf99a7df12acad2ac43032ee65abe28baaea8c3ad06ea959cf130be7622c767",
+    "models/validation_sweep/lr2e-5/best.pt": "6fcf36ee30f0c1b0d3714bc0999dd93bf5a953dee83910d34d2f129d4495132e",
+    "models/distilbert-base-uncased/config.json": "69c94b0222d5d1f4b0ad027ca7416cdafb98378cbbb8305d0bf47c9365c60c83",
+    "models/distilbert-base-uncased/tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "models/distilbert-base-uncased/tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+    "models/distilbert-base-uncased/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  }
+}

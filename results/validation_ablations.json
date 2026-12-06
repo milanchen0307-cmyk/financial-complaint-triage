@@ -1,0 +1,960 @@
+{
+  "n_validation": 1179,
+  "three_seed_stability": {
+    "macro_f1": {
+      "n": 3,
+      "mean": 0.6520656457368063,
+      "sample_sd": 0.0027980692490046353,
+      "minimum": 0.6493590698890921,
+      "maximum": 0.6549470131440847
+    },
+    "accuracy": {
+      "n": 3,
+      "mean": 0.7000282725473564,
+      "sample_sd": 0.0012956108835046071,
+      "minimum": 0.6988973706530959,
+      "maximum": 0.7014418999151824
+    },
+    "nll": {
+      "n": 3,
+      "mean": 0.9985541266818666,
+      "sample_sd": 0.01643995867406503,
+      "minimum": 0.9796323520900032,
+      "maximum": 1.0093367839751888
+    }
+  },
+  "separate_seed42_contrasts": {
+    "seed42_unweighted384": {
+      "macro_f1": -0.011250006885233255,
+      "accuracy": -0.003392705682782049,
+      "nll": -0.04890679232946482
+    },
+    "seed42_balanced512": {
+      "macro_f1": 0.004964078294988461,
+      "accuracy": 0.003392705682782049,
+      "nll": 0.03530666355089873
+    }
+  },
+  "runs": {
+    "seed42_balanced384": {
+      "run_id": "seed42_balanced384",
+      "seed": 42,
+      "weighting": "balanced",
+      "max_length": 384,
+      "selected_epoch": 6,
+      "epochs_completed": 8,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.7833883183812755,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 126.21567940000023,
+          "validation_macro_f1": 0.5541972556972654,
+          "validation_accuracy": 0.628498727735369,
+          "validation_nll": 1.1786177158355713,
+          "validation_weighted_nll": 1.2490653991699219
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.0999958332614754,
+          "optimizer_updates": 280,
+          "skipped_updates": 1,
+          "seconds": 131.23769670000001,
+          "validation_macro_f1": 0.6109083918824327,
+          "validation_accuracy": 0.6717557251908397,
+          "validation_nll": 1.0101542472839355,
+          "validation_weighted_nll": 1.0759289264678955
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.8718752867519007,
+          "optimizer_updates": 280,
+          "skipped_updates": 1,
+          "seconds": 131.44437240000116,
+          "validation_macro_f1": 0.6330509548650777,
+          "validation_accuracy": 0.6836301950805768,
+          "validation_nll": 0.969044029712677,
+          "validation_weighted_nll": 1.041137933731079
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.7209901428148415,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 125.44005479999942,
+          "validation_macro_f1": 0.6355868107706312,
+          "validation_accuracy": 0.6912637828668363,
+          "validation_nll": 0.9433838129043579,
+          "validation_weighted_nll": 1.042157530784607
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.5851284825306028,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 127.88189989999955,
+          "validation_macro_f1": 0.6370309151223459,
+          "validation_accuracy": 0.6861747243426632,
+          "validation_nll": 1.0182133913040161,
+          "validation_weighted_nll": 1.0730886459350586
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4818199512107941,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 132.04371130000072,
+          "validation_macro_f1": 0.6549470131440847,
+          "validation_accuracy": 0.7014418999151824,
+          "validation_nll": 1.0066932439804077,
+          "validation_weighted_nll": 1.1263201236724854
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.40831236949594846,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 129.93635879999965,
+          "validation_macro_f1": 0.6517853750086684,
+          "validation_accuracy": 0.7014418999151824,
+          "validation_nll": 1.0265849828720093,
+          "validation_weighted_nll": 1.1615874767303467
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3658941959551274,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 131.81577479999942,
+          "validation_macro_f1": 0.651199501109504,
+          "validation_accuracy": 0.7014418999151824,
+          "validation_nll": 1.0323636531829834,
+          "validation_weighted_nll": 1.1855095624923706
+        }
+      ],
+      "summary": {
+        "n": 1179,
+        "accuracy": 0.7014418999151824,
+        "macro_f1": 0.6549470131440847,
+        "nll": 1.0066932439804077,
+        "nll_method": "legacy_probability_floor_1e-12",
+        "classification_report": {
+          "Advertising and marketing, including promotional offers": {
+            "precision": 0.5542168674698795,
+            "recall": 0.6301369863013698,
+            "f1-score": 0.5897435897435898,
+            "support": 73.0
+          },
+          "Closing your account": {
+            "precision": 0.6826923076923077,
+            "recall": 0.6698113207547169,
+            "f1-score": 0.6761904761904762,
+            "support": 106.0
+          },
+          "Fees or interest": {
+            "precision": 0.6794871794871795,
+            "recall": 0.7412587412587412,
+            "f1-score": 0.7090301003344481,
+            "support": 143.0
+          },
+          "Getting a credit card": {
+            "precision": 0.7049180327868853,
+            "recall": 0.7678571428571429,
+            "f1-score": 0.7350427350427351,
+            "support": 112.0
+          },
+          "Other features, terms, or problems": {
+            "precision": 0.48322147651006714,
+            "recall": 0.4161849710982659,
+            "f1-score": 0.4472049689440994,
+            "support": 173.0
+          },
+          "Problem when making payments": {
+            "precision": 0.6382978723404256,
+            "recall": 0.6451612903225806,
+            "f1-score": 0.6417112299465241,
+            "support": 93.0
+          },
+          "Problem with a purchase shown on your statement": {
+            "precision": 0.887434554973822,
+            "recall": 0.8349753694581281,
+            "f1-score": 0.8604060913705583,
+            "support": 406.0
+          },
+          "Trouble using your card": {
+            "precision": 0.5280898876404494,
+            "recall": 0.6438356164383562,
+            "f1-score": 0.5802469135802469,
+            "support": 73.0
+          },
+          "accuracy": 0.7014418999151824,
+          "macro avg": {
+            "precision": 0.6447947723626271,
+            "recall": 0.6686526798111627,
+            "f1-score": 0.6549470131440847,
+            "support": 1179.0
+          },
+          "weighted avg": {
+            "precision": 0.7046214681598892,
+            "recall": 0.7014418999151824,
+            "f1-score": 0.7015878413912175,
+            "support": 1179.0
+          }
+        },
+        "equal_coverage_risk": {
+          "0.5": 0.14249363867684478,
+          "0.7": 0.18817399733430262,
+          "0.9": 0.2639713504853455
+        },
+        "length_groups": {
+          "le384": {
+            "n": 904,
+            "accuracy": 0.7013274336283186,
+            "macro_f1": 0.6607779486909384
+          },
+          "385to512": {
+            "n": 118,
+            "accuracy": 0.711864406779661,
+            "macro_f1": 0.6218869594891567
+          },
+          "gt512": {
+            "n": 157,
+            "accuracy": 0.6942675159235668,
+            "macro_f1": 0.6399101117726052
+          },
+          "gt384": {
+            "n": 275,
+            "accuracy": 0.7018181818181818,
+            "macro_f1": 0.6334904666833175
+          }
+        }
+      }
+    },
+    "seed17_balanced384": {
+      "run_id": "seed17_balanced384",
+      "seed": 17,
+      "weighting": "balanced",
+      "max_length": 384,
+      "selected_epoch": 4,
+      "epochs_completed": 6,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.7533978881625942,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 106.45513550000032,
+          "validation_macro_f1": 0.5665971833452355,
+          "validation_accuracy": 0.6395250212044106,
+          "validation_nll": 1.1625516414642334,
+          "validation_weighted_nll": 1.2663453817367554
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.068298492103391,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 105.44716809999954,
+          "validation_macro_f1": 0.6174694149696307,
+          "validation_accuracy": 0.6709075487701441,
+          "validation_nll": 1.0410900115966797,
+          "validation_weighted_nll": 1.0628724098205566
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.8543867444771995,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 105.87753030000022,
+          "validation_macro_f1": 0.6426238352023296,
+          "validation_accuracy": 0.6929601357082273,
+          "validation_nll": 0.9601848125457764,
+          "validation_weighted_nll": 1.0550497770309448
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.7021610917808534,
+          "optimizer_updates": 280,
+          "skipped_updates": 1,
+          "seconds": 105.7811686999994,
+          "validation_macro_f1": 0.6493590698890921,
+          "validation_accuracy": 0.6988973706530959,
+          "validation_nll": 0.9796323776245117,
+          "validation_weighted_nll": 1.0625613927841187
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.5741426040057186,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 105.95534699999916,
+          "validation_macro_f1": 0.6433313101133975,
+          "validation_accuracy": 0.6929601357082273,
+          "validation_nll": 1.0031875371932983,
+          "validation_weighted_nll": 1.1141908168792725
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.47937860285856654,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 106.33580779999829,
+          "validation_macro_f1": 0.6471800795642095,
+          "validation_accuracy": 0.6921119592875318,
+          "validation_nll": 1.0253887176513672,
+          "validation_weighted_nll": 1.1351821422576904
+        }
+      ],
+      "summary": {
+        "n": 1179,
+        "accuracy": 0.6988973706530959,
+        "macro_f1": 0.6493590698890921,
+        "nll": 0.9796323520900032,
+        "nll_method": "stable_log_softmax",
+        "classification_report": {
+          "Advertising and marketing, including promotional offers": {
+            "precision": 0.4791666666666667,
+            "recall": 0.6301369863013698,
+            "f1-score": 0.5443786982248521,
+            "support": 73.0
+          },
+          "Closing your account": {
+            "precision": 0.6756756756756757,
+            "recall": 0.7075471698113207,
+            "f1-score": 0.6912442396313364,
+            "support": 106.0
+          },
+          "Fees or interest": {
+            "precision": 0.6624203821656051,
+            "recall": 0.7272727272727273,
+            "f1-score": 0.6933333333333334,
+            "support": 143.0
+          },
+          "Getting a credit card": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.75,
+            "support": 112.0
+          },
+          "Other features, terms, or problems": {
+            "precision": 0.5048543689320388,
+            "recall": 0.30057803468208094,
+            "f1-score": 0.37681159420289856,
+            "support": 173.0
+          },
+          "Problem when making payments": {
+            "precision": 0.5892857142857143,
+            "recall": 0.7096774193548387,
+            "f1-score": 0.6439024390243903,
+            "support": 93.0
+          },
+          "Problem with a purchase shown on your statement": {
+            "precision": 0.9029649595687331,
+            "recall": 0.8251231527093597,
+            "f1-score": 0.8622908622908623,
+            "support": 406.0
+          },
+          "Trouble using your card": {
+            "precision": 0.5882352941176471,
+            "recall": 0.684931506849315,
+            "f1-score": 0.6329113924050633,
+            "support": 73.0
+          },
+          "accuracy": 0.6988973706530959,
+          "macro avg": {
+            "precision": 0.6336587160098435,
+            "recall": 0.6803012317654837,
+            "f1-score": 0.6493590698890921,
+            "support": 1179.0
+          },
+          "weighted avg": {
+            "precision": 0.7020202687989352,
+            "recall": 0.6988973706530959,
+            "f1-score": 0.6934030156064733,
+            "support": 1179.0
+          }
+        },
+        "equal_coverage_risk": {
+          "0.5": 0.13910093299406276,
+          "0.7": 0.2075608869501999,
+          "0.9": 0.26387710866082364
+        },
+        "length_groups": {
+          "le384": {
+            "n": 904,
+            "accuracy": 0.7035398230088495,
+            "macro_f1": 0.6604022278488689
+          },
+          "385to512": {
+            "n": 118,
+            "accuracy": 0.6694915254237288,
+            "macro_f1": 0.5804297152123239
+          },
+          "gt512": {
+            "n": 157,
+            "accuracy": 0.6942675159235668,
+            "macro_f1": 0.6349365946791266
+          },
+          "gt384": {
+            "n": 275,
+            "accuracy": 0.6836363636363636,
+            "macro_f1": 0.6107585256559137
+          }
+        }
+      }
+    },
+    "seed2026_balanced384": {
+      "run_id": "seed2026_balanced384",
+      "seed": 2026,
+      "weighting": "balanced",
+      "max_length": 384,
+      "selected_epoch": 6,
+      "epochs_completed": 8,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.7989421492157458,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 107.08992669999861,
+          "validation_macro_f1": 0.5449124343289492,
+          "validation_accuracy": 0.6242578456318915,
+          "validation_nll": 1.1410080194473267,
+          "validation_weighted_nll": 1.2313286066055298
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.0843725823449282,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 109.55687879999823,
+          "validation_macro_f1": 0.6190392172468603,
+          "validation_accuracy": 0.6717557251908397,
+          "validation_nll": 1.0120148658752441,
+          "validation_weighted_nll": 1.0974854230880737
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.8730621949315496,
+          "optimizer_updates": 280,
+          "skipped_updates": 1,
+          "seconds": 1317.2524531999989,
+          "validation_macro_f1": 0.6354233312237362,
+          "validation_accuracy": 0.6904156064461408,
+          "validation_nll": 0.9890648126602173,
+          "validation_weighted_nll": 1.026023507118225
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.7101280021007269,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 119.24494480000067,
+          "validation_macro_f1": 0.647951643979185,
+          "validation_accuracy": 0.6972010178117048,
+          "validation_nll": 0.9694451689720154,
+          "validation_weighted_nll": 1.0650755167007446
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.5818549203172697,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 135.37857970000186,
+          "validation_macro_f1": 0.6499428792107249,
+          "validation_accuracy": 0.6980491942324003,
+          "validation_nll": 1.0071096420288086,
+          "validation_weighted_nll": 1.117569088935852
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.47994346784765823,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 1937.4687838999998,
+          "validation_macro_f1": 0.6518908541772422,
+          "validation_accuracy": 0.6997455470737913,
+          "validation_nll": 1.0093368291854858,
+          "validation_weighted_nll": 1.1639362573623657
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.41209355011595633,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 123.58284819999972,
+          "validation_macro_f1": 0.6490590427025721,
+          "validation_accuracy": 0.6946564885496184,
+          "validation_nll": 1.0536586046218872,
+          "validation_weighted_nll": 1.1825474500656128
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.3718176207511795,
+          "optimizer_updates": 280,
+          "skipped_updates": 1,
+          "seconds": 123.1799573999997,
+          "validation_macro_f1": 0.6506552374712924,
+          "validation_accuracy": 0.6929601357082273,
+          "validation_nll": 1.0659931898117065,
+          "validation_weighted_nll": 1.2010325193405151
+        }
+      ],
+      "summary": {
+        "n": 1179,
+        "accuracy": 0.6997455470737913,
+        "macro_f1": 0.6518908541772422,
+        "nll": 1.0093367839751888,
+        "nll_method": "stable_log_softmax",
+        "classification_report": {
+          "Advertising and marketing, including promotional offers": {
+            "precision": 0.6333333333333333,
+            "recall": 0.5205479452054794,
+            "f1-score": 0.5714285714285714,
+            "support": 73.0
+          },
+          "Closing your account": {
+            "precision": 0.7142857142857143,
+            "recall": 0.660377358490566,
+            "f1-score": 0.6862745098039216,
+            "support": 106.0
+          },
+          "Fees or interest": {
+            "precision": 0.6728395061728395,
+            "recall": 0.7622377622377622,
+            "f1-score": 0.7147540983606557,
+            "support": 143.0
+          },
+          "Getting a credit card": {
+            "precision": 0.6984126984126984,
+            "recall": 0.7857142857142857,
+            "f1-score": 0.7394957983193278,
+            "support": 112.0
+          },
+          "Other features, terms, or problems": {
+            "precision": 0.46308724832214765,
+            "recall": 0.3988439306358382,
+            "f1-score": 0.42857142857142855,
+            "support": 173.0
+          },
+          "Problem when making payments": {
+            "precision": 0.59,
+            "recall": 0.6344086021505376,
+            "f1-score": 0.6113989637305699,
+            "support": 93.0
+          },
+          "Problem with a purchase shown on your statement": {
+            "precision": 0.8724489795918368,
+            "recall": 0.8423645320197044,
+            "f1-score": 0.8571428571428571,
+            "support": 406.0
+          },
+          "Trouble using your card": {
+            "precision": 0.5434782608695652,
+            "recall": 0.684931506849315,
+            "f1-score": 0.6060606060606061,
+            "support": 73.0
+          },
+          "accuracy": 0.6997455470737913,
+          "macro avg": {
+            "precision": 0.6484857176235168,
+            "recall": 0.661178240412936,
+            "f1-score": 0.6518908541772422,
+            "support": 1179.0
+          },
+          "weighted avg": {
+            "precision": 0.6999645321204859,
+            "recall": 0.6997455470737913,
+            "f1-score": 0.69782708587198,
+            "support": 1179.0
+          }
+        },
+        "equal_coverage_risk": {
+          "0.5": 0.13401187446988974,
+          "0.7": 0.19144553495698535,
+          "0.9": 0.2657619451512581
+        },
+        "length_groups": {
+          "le384": {
+            "n": 904,
+            "accuracy": 0.7035398230088495,
+            "macro_f1": 0.6616871210411327
+          },
+          "385to512": {
+            "n": 118,
+            "accuracy": 0.6779661016949152,
+            "macro_f1": 0.5692796340073567
+          },
+          "gt512": {
+            "n": 157,
+            "accuracy": 0.6942675159235668,
+            "macro_f1": 0.6310268471680158
+          },
+          "gt384": {
+            "n": 275,
+            "accuracy": 0.6872727272727273,
+            "macro_f1": 0.609032460784257
+          }
+        }
+      }
+    },
+    "seed42_unweighted384": {
+      "run_id": "seed42_unweighted384",
+      "seed": 42,
+      "weighting": "unweighted",
+      "max_length": 384,
+      "selected_epoch": 3,
+      "epochs_completed": 5,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.6775377483978815,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 121.71932269999888,
+          "validation_macro_f1": 0.4627379223140361,
+          "validation_accuracy": 0.6039016115351993,
+          "validation_nll": 1.1859194040298462,
+          "validation_weighted_nll": 1.1859194040298462
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.0339272217394193,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 123.45004399999743,
+          "validation_macro_f1": 0.5826209371854305,
+          "validation_accuracy": 0.6700593723494487,
+          "validation_nll": 1.0170077085494995,
+          "validation_weighted_nll": 1.0170077085494995
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.8392526376395887,
+          "optimizer_updates": 280,
+          "skipped_updates": 1,
+          "seconds": 123.1290427999993,
+          "validation_macro_f1": 0.6436970062588514,
+          "validation_accuracy": 0.6980491942324003,
+          "validation_nll": 0.9577864408493042,
+          "validation_weighted_nll": 0.9577864408493042
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.7174363615674056,
+          "optimizer_updates": 280,
+          "skipped_updates": 1,
+          "seconds": 123.21393790000002,
+          "validation_macro_f1": 0.6351947904983026,
+          "validation_accuracy": 0.6904156064461408,
+          "validation_nll": 0.9436612725257874,
+          "validation_weighted_nll": 0.9436612129211426
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.6142085896692242,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 123.38101969999843,
+          "validation_macro_f1": 0.6358582572484575,
+          "validation_accuracy": 0.6912637828668363,
+          "validation_nll": 0.9770973920822144,
+          "validation_weighted_nll": 0.9770973920822144
+        }
+      ],
+      "summary": {
+        "n": 1179,
+        "accuracy": 0.6980491942324003,
+        "macro_f1": 0.6436970062588514,
+        "nll": 0.9577864516509429,
+        "nll_method": "stable_log_softmax",
+        "classification_report": {
+          "Advertising and marketing, including promotional offers": {
+            "precision": 0.59375,
+            "recall": 0.5205479452054794,
+            "f1-score": 0.5547445255474452,
+            "support": 73.0
+          },
+          "Closing your account": {
+            "precision": 0.7087378640776699,
+            "recall": 0.6886792452830188,
+            "f1-score": 0.6985645933014354,
+            "support": 106.0
+          },
+          "Fees or interest": {
+            "precision": 0.6020942408376964,
+            "recall": 0.8041958041958042,
+            "f1-score": 0.688622754491018,
+            "support": 143.0
+          },
+          "Getting a credit card": {
+            "precision": 0.7310924369747899,
+            "recall": 0.7767857142857143,
+            "f1-score": 0.7532467532467533,
+            "support": 112.0
+          },
+          "Other features, terms, or problems": {
+            "precision": 0.4861111111111111,
+            "recall": 0.4046242774566474,
+            "f1-score": 0.4416403785488959,
+            "support": 173.0
+          },
+          "Problem when making payments": {
+            "precision": 0.5955056179775281,
+            "recall": 0.5698924731182796,
+            "f1-score": 0.5824175824175825,
+            "support": 93.0
+          },
+          "Problem with a purchase shown on your statement": {
+            "precision": 0.8631840796019901,
+            "recall": 0.854679802955665,
+            "f1-score": 0.8589108910891089,
+            "support": 406.0
+          },
+          "Trouble using your card": {
+            "precision": 0.5970149253731343,
+            "recall": 0.547945205479452,
+            "f1-score": 0.5714285714285714,
+            "support": 73.0
+          },
+          "accuracy": 0.6980491942324003,
+          "macro avg": {
+            "precision": 0.64718628449424,
+            "recall": 0.6459188084975076,
+            "f1-score": 0.6436970062588514,
+            "support": 1179.0
+          },
+          "weighted avg": {
+            "precision": 0.6954757112281418,
+            "recall": 0.6980491942324003,
+            "f1-score": 0.6941319895343729,
+            "support": 1179.0
+          }
+        },
+        "equal_coverage_risk": {
+          "0.5": 0.1263782866836302,
+          "0.7": 0.19629225736095965,
+          "0.9": 0.27047403637734424
+        },
+        "length_groups": {
+          "le384": {
+            "n": 904,
+            "accuracy": 0.7002212389380531,
+            "macro_f1": 0.6500927579645801
+          },
+          "385to512": {
+            "n": 118,
+            "accuracy": 0.6949152542372882,
+            "macro_f1": 0.5943601875490421
+          },
+          "gt512": {
+            "n": 157,
+            "accuracy": 0.6878980891719745,
+            "macro_f1": 0.625293044921873
+          },
+          "gt384": {
+            "n": 275,
+            "accuracy": 0.6909090909090909,
+            "macro_f1": 0.6127260793143308
+          }
+        }
+      }
+    },
+    "seed42_balanced512": {
+      "run_id": "seed42_balanced512",
+      "seed": 42,
+      "weighting": "balanced",
+      "max_length": 512,
+      "selected_epoch": 8,
+      "epochs_completed": 8,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.7813787417108478,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 166.2093961999999,
+          "validation_macro_f1": 0.5537267640895931,
+          "validation_accuracy": 0.6259541984732825,
+          "validation_nll": 1.1832821369171143,
+          "validation_weighted_nll": 1.2366631031036377
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.099016806766974,
+          "optimizer_updates": 280,
+          "skipped_updates": 1,
+          "seconds": 165.94912670000122,
+          "validation_macro_f1": 0.602888897924782,
+          "validation_accuracy": 0.6709075487701441,
+          "validation_nll": 1.0050379037857056,
+          "validation_weighted_nll": 1.0872882604599
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.8692621417688305,
+          "optimizer_updates": 280,
+          "skipped_updates": 1,
+          "seconds": 166.0226991999989,
+          "validation_macro_f1": 0.6443236424982073,
+          "validation_accuracy": 0.6912637828668363,
+          "validation_nll": 0.9627220630645752,
+          "validation_weighted_nll": 1.0241228342056274
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.7169416420877616,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 165.8698245000014,
+          "validation_macro_f1": 0.6349772315030954,
+          "validation_accuracy": 0.6921119592875318,
+          "validation_nll": 0.9758822321891785,
+          "validation_weighted_nll": 1.0679675340652466
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.5758214032814384,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 166.0338374999992,
+          "validation_macro_f1": 0.6494188894082411,
+          "validation_accuracy": 0.6955046649703138,
+          "validation_nll": 1.0414520502090454,
+          "validation_weighted_nll": 1.098310947418213
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.4829054249888054,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 166.13744399999996,
+          "validation_macro_f1": 0.6406925091890887,
+          "validation_accuracy": 0.6904156064461408,
+          "validation_nll": 1.029221534729004,
+          "validation_weighted_nll": 1.1434929370880127
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.4111720167524662,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 166.09888769999816,
+          "validation_macro_f1": 0.654448314634126,
+          "validation_accuracy": 0.7022900763358778,
+          "validation_nll": 1.0433493852615356,
+          "validation_weighted_nll": 1.1767154932022095
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.36342228351498945,
+          "optimizer_updates": 281,
+          "skipped_updates": 0,
+          "seconds": 166.24129869999888,
+          "validation_macro_f1": 0.6599110914390731,
+          "validation_accuracy": 0.7048346055979644,
+          "validation_nll": 1.0419998168945312,
+          "validation_weighted_nll": 1.191186547279358
+        }
+      ],
+      "summary": {
+        "n": 1179,
+        "accuracy": 0.7048346055979644,
+        "macro_f1": 0.6599110914390731,
+        "nll": 1.0419999075313064,
+        "nll_method": "stable_log_softmax",
+        "classification_report": {
+          "Advertising and marketing, including promotional offers": {
+            "precision": 0.6164383561643836,
+            "recall": 0.6164383561643836,
+            "f1-score": 0.6164383561643836,
+            "support": 73.0
+          },
+          "Closing your account": {
+            "precision": 0.6513761467889908,
+            "recall": 0.6698113207547169,
+            "f1-score": 0.6604651162790698,
+            "support": 106.0
+          },
+          "Fees or interest": {
+            "precision": 0.6883116883116883,
+            "recall": 0.7412587412587412,
+            "f1-score": 0.7138047138047138,
+            "support": 143.0
+          },
+          "Getting a credit card": {
+            "precision": 0.6942148760330579,
+            "recall": 0.75,
+            "f1-score": 0.721030042918455,
+            "support": 112.0
+          },
+          "Other features, terms, or problems": {
+            "precision": 0.5099337748344371,
+            "recall": 0.44508670520231214,
+            "f1-score": 0.47530864197530864,
+            "support": 173.0
+          },
+          "Problem when making payments": {
+            "precision": 0.5754716981132075,
+            "recall": 0.6559139784946236,
+            "f1-score": 0.6130653266331658,
+            "support": 93.0
+          },
+          "Problem with a purchase shown on your statement": {
+            "precision": 0.8962765957446809,
+            "recall": 0.8300492610837439,
+            "f1-score": 0.8618925831202046,
+            "support": 406.0
+          },
+          "Trouble using your card": {
+            "precision": 0.5617977528089888,
+            "recall": 0.684931506849315,
+            "f1-score": 0.6172839506172839,
+            "support": 73.0
+          },
+          "accuracy": 0.7048346055979644,
+          "macro avg": {
+            "precision": 0.6492276110999294,
+            "recall": 0.6741862337259795,
+            "f1-score": 0.6599110914390731,
+            "support": 1179.0
+          },
+          "weighted avg": {
+            "precision": 0.7098078489416366,
+            "recall": 0.7048346055979644,
+            "f1-score": 0.7057441295903308,
+            "support": 1179.0
+          }
+        },
+        "equal_coverage_risk": {
+          "0.5": 0.1433418150975403,
+          "0.7": 0.19265721555797893,
+          "0.9": 0.2602016775044766
+        },
+        "length_groups": {
+          "le384": {
+            "n": 904,
+            "accuracy": 0.706858407079646,
+            "macro_f1": 0.6702968263339224
+          },
+          "385to512": {
+            "n": 118,
+            "accuracy": 0.6949152542372882,
+            "macro_f1": 0.588454248231476
+          },
+          "gt512": {
+            "n": 157,
+            "accuracy": 0.7006369426751592,
+            "macro_f1": 0.6395640235061401
+          },
+          "gt384": {
+            "n": 275,
+            "accuracy": 0.6981818181818182,
+            "macro_f1": 0.617672364132135
+          }
+        }
+      }
+    }
+  }
+}

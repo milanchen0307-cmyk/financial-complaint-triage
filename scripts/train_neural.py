@@ -109,6 +109,9 @@ def main():
     parser.add_argument('--smoke', action='store_true')
     parser.add_argument('--microbatch', type=int, default=None)
     args = parser.parse_args()
+    output_dir = ROOT / 'models' / (args.model + ('_smoke' if args.smoke else ''))
+    if output_dir.exists():
+        raise FileExistsError('Model output already exists; use a fresh research checkout')
     if not torch.cuda.is_available():
         raise RuntimeError('CUDA is required for this experiment')
     torch.set_num_threads(4)
@@ -145,7 +148,7 @@ def main():
     scheduler = get_linear_schedule_with_warmup(optimizer, int(.1 * len(loader) * epochs), len(loader)*epochs) if transformer else None
     scaler = torch.amp.GradScaler('cuda', enabled=transformer)
     output_dir = ROOT / 'models' / (args.model + ('_smoke' if args.smoke else ''))
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=False)
     checkpoint = output_dir / 'best.pt'
     torch.cuda.reset_peak_memory_stats()
     history, best, stale = [], -1., 0

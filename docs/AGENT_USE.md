@@ -15,4 +15,3 @@ The project uses executable checks for temporal overlap, score validity, thresho
 
 Agent suggestions also required restraint: additional model complexity did not establish a consistent advantage, the later 512-token candidate did not replace the frozen model, and broad claims about labor savings were not supported by the experiment. Documentation distinguishes saved evaluation evidence from fresh inference on synthetic examples.
 
-The final report should add the author's own account of which assistance was useful, what required correction, and which code and modeling choices they reviewed and understood. This record documents observable tool contributions; it does not invent the author's personal reflection or claim independent human verification of every generated line.

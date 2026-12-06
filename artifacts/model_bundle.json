@@ -1,0 +1,14 @@
+{
+  "filename": "financial-complaint-triage-models.zip",
+  "bytes": 267488193,
+  "sha256": "5724fbcdc5cc18c415ad0e9792446182fd0ca69297354fdb3018bf2713fb8f4f",
+  "contents": [
+    "models/tfidf_full.joblib",
+    "models/bilstm/best.pt",
+    "models/validation_sweep/lr2e-5/best.pt",
+    "models/distilbert-base-uncased/config.json",
+    "models/distilbert-base-uncased/tokenizer.json",
+    "models/distilbert-base-uncased/tokenizer_config.json",
+    "models/distilbert-base-uncased/vocab.txt"
+  ]
+}

@@ -51,6 +51,8 @@ def near_duplicate_filter(rows, earlier, vectorizer, similarity=.9):
 def main():
     started = time.perf_counter()
     root = Path(__file__).resolve().parents[1]
+    if (root/'models/tfidf_full.joblib').exists():
+        raise FileExistsError('Baseline output already exists; use a fresh research checkout')
     rows = [json.loads(l) for l in (root/'data/interim/credit_card_candidates.jsonl').read_text(encoding='utf-8').splitlines()]
     # Keep this exploratory entry point away from any subsequently added holdout.
     rows = [r for r in rows if '2024-08-01' <= r['date'] < '2025-01-01']

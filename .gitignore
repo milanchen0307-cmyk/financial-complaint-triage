@@ -6,3 +6,9 @@ models/
 *.pt
 *.joblib
 *.egg-info/
+reports/*
+!reports/pretrained_model.json
+.env
+.env.*
+*.log
+.coverage

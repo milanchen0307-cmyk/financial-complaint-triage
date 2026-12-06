@@ -46,4 +46,3 @@ The demo reuses saved weights, temperatures, and thresholds. It does not train, 
 
 This submission retains the relevant commits from the actual development history. The public history was filtered to exclude private working notes, complaint-level outputs, and local diagnostic artifacts. Commit hashes therefore differ from the research archive; the published model assets are bound by their original content hashes. The final demonstration and documentation are subsequent submission commits.
 
-The final course report should discuss the findings and the author's own experience with coding agents. These repository documents provide supporting methods and evidence; they are not a substitute for that report.
