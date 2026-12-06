@@ -34,3 +34,9 @@ def test_reliability_bins_include_one_and_brier_convention():
     assert m['bins'][-1]['n']==1
     assert m['brier']==pytest.approx(.25)
     assert m['ece']==pytest.approx(.25)
+
+
+def test_reporting_nll_uses_log_scores_without_underflow_cap():
+    x=np.array([[1000.,-1000.]])
+    m=probability_metrics(calibrated_probabilities(x),np.array([1]),scores=x,temperature=1.)
+    assert m['nll']==pytest.approx(2000.)
