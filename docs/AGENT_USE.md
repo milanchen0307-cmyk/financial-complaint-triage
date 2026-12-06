@@ -14,4 +14,3 @@ Coding-agent assistance was used for project scoping, Python/PyTorch implementat
 The project uses executable checks for temporal overlap, score validity, threshold ties, model hashes, and separation of tuning inputs. These checks address specific failure modes; passing them is not evidence that labels are correct or that the system is safe for deployment. Model conclusions are based on recorded metrics and paired uncertainty estimates rather than an agent's preferred explanation.
 
 Agent suggestions also required restraint: additional model complexity did not establish a consistent advantage, the later 512-token candidate did not replace the frozen model, and broad claims about labor savings were not supported by the experiment. Documentation distinguishes saved evaluation evidence from fresh inference on synthetic examples.
-

@@ -45,4 +45,3 @@ The demo reuses saved weights, temperatures, and thresholds. It does not train, 
 ## Development history
 
 This submission retains the relevant commits from the actual development history. The public history was filtered to exclude private working notes, complaint-level outputs, and local diagnostic artifacts. Commit hashes therefore differ from the research archive; the published model assets are bound by their original content hashes. The final demonstration and documentation are subsequent submission commits.
-
