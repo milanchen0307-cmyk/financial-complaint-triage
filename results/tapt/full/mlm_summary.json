@@ -1,0 +1,11 @@
+{
+  "epochs": 1,
+  "training_examples": 8963,
+  "optimizer_updates": 281,
+  "skipped_updates": 0,
+  "seconds": 171.93455559998984,
+  "masked_token_loss": 1.997363123021093,
+  "encoder_sha256": "aad784ee1006fe3a4d2bb3f144de6803884a422c6876a01d3711b7c812b1e7e5",
+  "input_partition": "train",
+  "smoke": false
+}

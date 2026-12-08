@@ -1,0 +1,70 @@
+{
+  "smoke": false,
+  "seed": 42,
+  "classification_epochs": 8,
+  "mlm_epochs": 1,
+  "max_length": 384,
+  "effective_batch": 32,
+  "classification_microbatch": 8,
+  "mlm_microbatch": 4,
+  "classification_lr": 2e-05,
+  "mlm_lr": 5e-05,
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.1,
+  "mlm_probability": 0.15,
+  "f1_guardrail": 0.01,
+  "coverage_grid": [
+    0.5,
+    0.7,
+    0.9
+  ],
+  "class_weights": [
+    2.1059679985046387,
+    1.3531099557876587,
+    0.8449283838272095,
+    0.9422834515571594,
+    0.8739274740219116,
+    1.5669580698013306,
+    0.4286055862903595,
+    2.348794460296631
+  ],
+  "labels": [
+    "Advertising and marketing, including promotional offers",
+    "Closing your account",
+    "Fees or interest",
+    "Getting a credit card",
+    "Other features, terms, or problems",
+    "Problem when making payments",
+    "Problem with a purchase shown on your statement",
+    "Trouble using your card"
+  ],
+  "provenance": {
+    "original_split_sha256": "63dbdddac9d670fe3b8a34ed985d7497b5d484bb284b461b84f11cb8aa48511f",
+    "original_source_sha256": "fc1dd9bfc67e28cfd7e79089c589268fe6b00af318e5de4d402facbbd2d0e78b",
+    "input_scope": "train and validation only; no evaluation rows",
+    "tuning_input_sha256": "f2680b1cd9c963ad76dba5d36c094784cbaa268022372a95fe9c8d9dc7df1780"
+  },
+  "diagnostics": {
+    "train": {
+      "n": 8963,
+      "truncated": 2049,
+      "truncation_rate": 0.2286064933615977,
+      "median_tokens": 224.0,
+      "p90_tokens": 589.0
+    },
+    "validation": {
+      "n": 1179,
+      "truncated": 275,
+      "truncation_rate": 0.23324851569126379,
+      "median_tokens": 222.0,
+      "p90_tokens": 577.2
+    }
+  },
+  "protocol_sha256": "db28bbd949a115ac8198560ffa4f77d7991bedfb24a137913f42528e140e4e2c",
+  "pretrained_sha256": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.1",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "stage": "REUSED VALIDATION ONLY; NO INDEPENDENT TEST; NO PROMOTION"
+}

@@ -1,0 +1,12 @@
+{
+  "models": {
+    "tfidf": "models/tfidf_full.joblib",
+    "transformer": "models/validation_sweep/lr2e-5/best.pt",
+    "tapt": "models/selective_tapt/full/tapt/epoch_4.pt"
+  },
+  "files": {
+    "models/tfidf_full.joblib": "3c0eeb6c31e09df592d531eaba2fde50bf8207004ec8cccf53dd1254cc1a94dd",
+    "models/validation_sweep/lr2e-5/best.pt": "6fcf36ee30f0c1b0d3714bc0999dd93bf5a953dee83910d34d2f129d4495132e",
+    "models/selective_tapt/full/tapt/epoch_4.pt": "2878ed1bc4f9e0c9127e465802ec59098d7e584306091e38c69a9d19cc05dead"
+  }
+}

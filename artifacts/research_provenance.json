@@ -1,0 +1,35 @@
+{
+  "historical_research_commit": "0c77937",
+  "protocol_committed_before_new_data": "b30c20e",
+  "freeze_committed_before_april_inference": "adb3dd3",
+  "historical_freeze_sha256": "bded0024f70e58c47d65a6a14f3154ece9df2d638048cf8ae3b1740f773e7878",
+  "historical_source_sha256": {
+    "triage/selective_tapt.py": "eec26a6344f7a0851dc909b5f04d851b544f70e32d1a3c2b27e561aba6ff5c93",
+    "triage/followup.py": "9fefcfd9002c3c28fecaaba3d2774932b9b19ca546958404ae7161e56bc22df4",
+    "triage/followup_prepare.py": "58042d1a57ba4a67eac106eb41867d1bafe8e974faa7a5766fdf1ba155f2eec0",
+    "triage/followup_stats.py": "98fcb9f6a8169b2029dd36976b6d97ac2a8bc78d036ffb7bd612f2a1b872d185",
+    "triage/followup_report.py": "662eb70ab956668c94971a9bb552837c3d3e14263ccf3a64aad2ac3335f2b601",
+    "triage/locked_data.py": "284163c3183c4320ab56c467a8183fdef7bbbf545a691546cfcf90ba5db4f918",
+    "triage/locked_inference.py": "f20b9e1f2ab9dcf1e3b5ed731e832ae59f09ddc489743eeb8caeb73b220589a1",
+    "scripts/run_selective_tapt.py": "97944b427814f729d5c6601738c1078a622148b41ae71b921b002c7371a1a251",
+    "scripts/run_followup_locked.py": "a7e2ca7a6b7530fbc8893bce9a62da3f770c2569e5e920a1df7d85c284ff91e4"
+  },
+  "published_evidence_sha256": {
+    "results/tapt/validation_trajectories.png": "69bd6d86d3aced328de84c55d7cbe157c16c9c452c6f161dd95b6a7994d1d4cc",
+    "results/tapt/full/manifest.json": "ce32078083622071bf284a174012906b0afdfe53d636ed0dd25199b811b5270d",
+    "results/tapt/full/baseline.json": "c944eea7925aa824355deb38c5b84c94f8f77219eecd82bcb641bf982875079d",
+    "results/tapt/full/tapt.json": "1ceb795985b8f86b10e0b3d3cb43c8b58d684bd04b032bb8d86c8e6ddc11e089",
+    "results/tapt/full/comparison.json": "fbc1c5f4abcbfa80fedbacbc52c8830211b5663b0d871d44e4e56d25fa9e4f22",
+    "results/tapt/full/mlm_summary.json": "d6350219036250343ce860d1302f13cd085c0eaa341b48bc0ff9435d8258456d",
+    "results/tapt/full/candidate_record.json": "2585c4fb29139cd0598b02be63b8c02d2655a81b9cac8cf9498db7c34a1f4364",
+    "results/april/final_results.json": "03cdd304ff63139d686ffb03a61db16d42388542c8581d40788408fa9c8b81fc",
+    "results/april/risk_coverage.png": "34282216bc7184d337d2d148f4fe0e298aa8ca2b256f32cc8c60cd37954ead4e",
+    "results/april/category_review.png": "a7d0b6d2333bd81013af2158db4e74beea9c114c2e1a9dcff7b551ad769a25f3",
+    "results/april/source.json": "3efe72b804304dd459d825868a7fb25873d355d21207b0ead750de02d17b65a6",
+    "results/april/partitions_summary.json": "b985a10c5daa16ac932668a4b16b88f721ace4883c6d099ef094e80ee0921754",
+    "results/april/policies.json": "c975a997af06de40875046bae1ee8aea443dd1bb4d3cf0879528dda4b44afcd2",
+    "results/april/model_manifest.json": "1ff8fcfab5d9cef457ec0e8d10698e1285932a0add3da9941de58218c59abe0f",
+    "results/april/inference_manifest.json": "bb8fd45607c2e038a2ec24fb5a7066da37d6fb7520565074b3149b007a7d8e8c"
+  },
+  "scope": "Historical identifiers are provenance, not commits available in this curated history. Reproduction creates a new local seal; it cannot recreate an unopened test or the historical execution order."
+}

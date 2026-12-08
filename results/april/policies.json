@@ -1,0 +1,105 @@
+{
+  "models": {
+    "tfidf": {
+      "fit": {
+        "temperature": 0.5627492876772315,
+        "success": true,
+        "nll_before": 1.0777903193766565,
+        "nll_after": 0.9406709314847149,
+        "boundary": false,
+        "n": 1192,
+        "method": "bounded log-T; unweighted calibration NLL"
+      },
+      "calibration_predictions_sha256": "313653a39c377c3dc50d2ea9dfd637dc6013f1299ff544ee60e21bfda99260ea",
+      "threshold_predictions_sha256": "355c4f24f2c93c7ec69e31ee142bfea2a4267d078f0995cfbdfe14eba9df88b6",
+      "variants": {
+        "raw": {
+          "temperature": 1.0,
+          "thresholds": {
+            "0.5": 0.44190765294657725,
+            "0.7": 0.33431092728567907,
+            "0.9": 0.24645828787508064
+          }
+        },
+        "calibrated": {
+          "temperature": 0.5627492876772315,
+          "thresholds": {
+            "0.5": 0.6883792411879895,
+            "0.7": 0.5137211012077205,
+            "0.9": 0.34218034286054344
+          }
+        }
+      }
+    },
+    "transformer": {
+      "fit": {
+        "temperature": 1.3708833891841394,
+        "success": true,
+        "nll_before": 1.0376494969261545,
+        "nll_after": 0.9682332081481008,
+        "boundary": false,
+        "n": 1192,
+        "method": "bounded log-T; unweighted calibration NLL"
+      },
+      "calibration_predictions_sha256": "64422f9a6d7fb1de2573b8a6ea1c0febc980acebe10d950bc30c4e5addcc5f67",
+      "threshold_predictions_sha256": "398c795ccc2c8d288b38e93a75ae05cce4c42664a6d4f321548a38af5a8cce99",
+      "variants": {
+        "raw": {
+          "temperature": 1.0,
+          "thresholds": {
+            "0.5": 0.8907632642089373,
+            "0.7": 0.7471097715423414,
+            "0.9": 0.5218198565627792
+          }
+        },
+        "calibrated": {
+          "temperature": 1.3708833891841394,
+          "thresholds": {
+            "0.5": 0.7614482049536514,
+            "0.7": 0.6057089818253242,
+            "0.9": 0.4358218914181578
+          }
+        }
+      }
+    },
+    "tapt": {
+      "fit": {
+        "temperature": 1.2192702841854808,
+        "success": true,
+        "nll_before": 0.9630918721162676,
+        "nll_after": 0.9364678407601411,
+        "boundary": false,
+        "n": 1192,
+        "method": "bounded log-T; unweighted calibration NLL"
+      },
+      "calibration_predictions_sha256": "2f69cd5bf830d0954e29e8251c5b71d30acff1bd18c357314eb30c53e6993a30",
+      "threshold_predictions_sha256": "091f4bf923fe3a97b85064892d5a11ce5f2839f60f3c364e27ee59aa70802d28",
+      "variants": {
+        "raw": {
+          "temperature": 1.0,
+          "thresholds": {
+            "0.5": 0.8687660121320785,
+            "0.7": 0.7210948467778495,
+            "0.9": 0.4851600040379528
+          }
+        },
+        "calibrated": {
+          "temperature": 1.2192702841854808,
+          "thresholds": {
+            "0.5": 0.7832079160865455,
+            "0.7": 0.6344025007039609,
+            "0.9": 0.4274657668270734
+          }
+        }
+      }
+    }
+  },
+  "targets": [
+    0.5,
+    0.7,
+    0.9
+  ],
+  "fit_partition": "calibration",
+  "threshold_partition": "threshold_selection",
+  "protocol_sha256": "3e203911de1243e3fa1c4f3c4178f07872e4bf2e97649a7ad25ec5d1086ee5e9"
+}

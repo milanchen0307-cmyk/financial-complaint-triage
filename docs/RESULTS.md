@@ -1,5 +1,7 @@
 # Results
 
+This page preserves the original February evaluation. See the separate [research supplement](RESEARCH_SUPPLEMENT.md) for subsequent validation-only TAPT exploration and the independent April test; the two test periods must not be pooled or interpreted as before/after improvement.
+
 ## Main finding: useful referral, no consistent Transformer advantage
 
 The fixed February 2025 test contains 2,354 complaints. The primary fine-tuned DistilBERT did not consistently outperform TF-IDF with logistic regression. Confidence-based referral was useful for concentrating correct predictions among accepted cases, but even the high-confidence subset contained substantial errors. This supports a cautious triage demonstration, not autonomous deployment.

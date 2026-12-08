@@ -1,5 +1,7 @@
 # Methods
 
+This document describes the original study. The later TAPT experiment and independent March-April protocol are documented separately in [the research supplement](RESEARCH_SUPPLEMENT.md), with [portable reproduction instructions](REPRODUCTION.md). Original model and demonstration policies are unchanged.
+
 ## Question and task
 
 Predict the recorded CFPB issue category from an English credit-card complaint narrative, then automatically accept or refer the prediction using calibrated confidence. The question is whether neural text models improve classification and selective prediction relative to a strong TF-IDF baseline. Labels describe recorded complaint categories, not independently adjudicated truth or confirmed misconduct.

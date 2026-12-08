@@ -6,6 +6,8 @@ This individual Applied Deep Learning project classifies English credit-card com
 
 The frozen February 2025 evaluation found no consistent Transformer advantage: macro-F1 was **0.6214 for DistilBERT and 0.6286 for TF-IDF**. Confidence-based referral reduced accepted-case error relative to random referral, but substantial errors remained. See [results and uncertainty](docs/RESULTS.md).
 
+The completed [research supplement](docs/RESEARCH_SUPPLEMENT.md) separately reports validation-only TAPT development and a prespecified April 2025 independent test. TAPT's calibrated mean accepted error was 19.01%, versus 19.66% for the original Transformer and 19.34% for TF-IDF; both primary difference intervals include zero. No model was promoted. [Reproduction instructions](docs/REPRODUCTION.md) provide isolated workspaces and a separate TAPT asset while preserving the original demo below.
+
 ## Run the demonstration
 
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From this repository:

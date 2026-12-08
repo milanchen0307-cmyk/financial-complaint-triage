@@ -1,0 +1,12 @@
+{
+  "url": "https://files.consumerfinance.gov/f/documents/CCDB_Export_10_March_2025_through_April_2025.zip",
+  "sha256": "356822a5e9f295398f2e75bfff25b4760365845432c31e87e689be2c2c0c88ef",
+  "bytes": 68866998,
+  "members": [
+    {
+      "name": "CCDB_Export_10_March_2025_through_April_2025.csv",
+      "bytes": 452458891
+    }
+  ],
+  "retrieved_at_utc": "2026-12-08T03:09:04.575370+00:00"
+}

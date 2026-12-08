@@ -1,0 +1,10 @@
+{
+  "filename": "financial-complaint-triage-tapt.zip",
+  "bytes": 247008702,
+  "sha256": "e7ea6ee0fad93a756fd1dbaf5f148da0620ef4191d7e86973b0276e8526b574a",
+  "files": {
+    "models/selective_tapt/full/tapt/epoch_4.pt": "2878ed1bc4f9e0c9127e465802ec59098d7e584306091e38c69a9d19cc05dead"
+  },
+  "release_tag": "research-v1.1.0",
+  "purpose": "Fixed TAPT epoch 4 for historical April evaluation reproduction; not a demo replacement."
+}

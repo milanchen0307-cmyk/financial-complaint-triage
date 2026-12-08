@@ -32,6 +32,8 @@ The original manual error-review work preceded the learning-rate comparison. Its
 
 ## Scope of reproducibility
 
+The later TAPT development and March-April study now have a separate [portable reproduction workflow](REPRODUCTION.md). It verifies the official archives and ordered partition fingerprints, recreates fixed-model inference and evaluation in an ignored workspace, and offers optional bounded TAPT training in a different workspace. These additions do not replace the original application or claim to rerun every historical control described below.
+
 The supplied bundle reproduces the frozen three-model application without training or data access. Source scripts reproduce the original development pipeline. The repository also supplies the calibration/selective-evaluation implementations and aggregate primary/control/ablation outcomes for inspection. It does not include complaint-level caches, secondary-control weights, the original private freeze ledger, or a one-command rerun of every historical evaluation and ablation. Retraining can differ across hardware and numerical backends and must not replace the published artifact hashes or be presented as the same frozen result.
 
 The January-February archive is documented for provenance. The published February test has already been examined; it must not be reused to tune a future model or threshold and then described as unseen. Any future model-selection study requires a new evaluation protocol and independent data.

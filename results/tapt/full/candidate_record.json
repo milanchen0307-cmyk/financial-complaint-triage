@@ -1,0 +1,17 @@
+{
+  "status": "EXPLORATORY CANDIDATE ONLY; NOT PROMOTED",
+  "decision_date": "2026-12-07",
+  "arm": "tapt",
+  "epoch": 4,
+  "checkpoint": "models/selective_tapt/full/tapt/epoch_4.pt",
+  "checkpoint_sha256": "2878ed1bc4f9e0c9127e465802ec59098d7e584306091e38c69a9d19cc05dead",
+  "protocol_sha256": "db28bbd949a115ac8198560ffa4f77d7991bedfb24a137913f42528e140e4e2c",
+  "selection_rule": "Prespecified mean selective error with within-trajectory 0.01 macro-F1 guardrail",
+  "decision": "Retain for a separately specified independent evaluation; do not deploy or recalibrate in this stage.",
+  "reason": "Lower validation mean accepted error with similar macro-F1; no independent evidence yet. TAPT does not dominate the baseline-selective checkpoint at 90% coverage.",
+  "next_stage_requirements": [
+    "Freeze separate calibration, threshold-selection and new unopened final-test periods before inference.",
+    "Prespecify comparisons and metrics; do not use the new test to choose candidates.",
+    "Keep the original published models, thresholds and results unchanged."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "stage": "REUSED VALIDATION ONLY; NO INDEPENDENT TEST; NO PROMOTION",
+  "smoke": false,
+  "baseline": {
+    "macro_f1": {
+      "epoch": 6,
+      "train_loss": 0.4818199512107941,
+      "optimizer_updates": 281,
+      "skipped_updates": 0,
+      "seconds": 131.41855329999817,
+      "validation_macro_f1": 0.6549470131440847,
+      "validation_accuracy": 0.7014418999151824,
+      "validation_nll": 1.0066933434553398,
+      "equal_coverage_risk": {
+        "0.5": 0.14249363867684478,
+        "0.7": 0.18817399733430262,
+        "0.9": 0.2639713504853455
+      },
+      "selective_score": 0.19821299549883098,
+      "checkpoint_sha256": "7ff0d4138d8afcce066e8b9f6f5cf91eb3039f42cfa6f22265970f441373e906"
+    },
+    "selective": {
+      "epoch": 8,
+      "train_loss": 0.3658941959551274,
+      "optimizer_updates": 281,
+      "skipped_updates": 0,
+      "seconds": 122.33386779998546,
+      "validation_macro_f1": 0.651199501109504,
+      "validation_accuracy": 0.7014418999151824,
+      "validation_nll": 1.0323636204066764,
+      "equal_coverage_risk": {
+        "0.5": 0.14079728583545378,
+        "0.7": 0.19265721555797893,
+        "0.9": 0.25454716803317323
+      },
+      "selective_score": 0.1960005564755353,
+      "checkpoint_sha256": "a524dbe121b899e37b08d7c43773f00e7a3239dfa95279e74813d704ba173376"
+    }
+  },
+  "tapt": {
+    "macro_f1": {
+      "epoch": 4,
+      "train_loss": 0.699866023418424,
+      "optimizer_updates": 281,
+      "skipped_updates": 0,
+      "seconds": 122.60969129999285,
+      "validation_macro_f1": 0.6526256527847007,
+      "validation_accuracy": 0.7031382527565734,
+      "validation_nll": 0.9404227272552909,
+      "equal_coverage_risk": {
+        "0.5": 0.12044105173876166,
+        "0.7": 0.18175209014903673,
+        "0.9": 0.2582225991895203
+      },
+      "selective_score": 0.18680524702577292,
+      "checkpoint_sha256": "2878ed1bc4f9e0c9127e465802ec59098d7e584306091e38c69a9d19cc05dead"
+    },
+    "selective": {
+      "epoch": 4,
+      "train_loss": 0.699866023418424,
+      "optimizer_updates": 281,
+      "skipped_updates": 0,
+      "seconds": 122.60969129999285,
+      "validation_macro_f1": 0.6526256527847007,
+      "validation_accuracy": 0.7031382527565734,
+      "validation_nll": 0.9404227272552909,
+      "equal_coverage_risk": {
+        "0.5": 0.12044105173876166,
+        "0.7": 0.18175209014903673,
+        "0.9": 0.2582225991895203
+      },
+      "selective_score": 0.18680524702577292,
+      "checkpoint_sha256": "2878ed1bc4f9e0c9127e465802ec59098d7e584306091e38c69a9d19cc05dead"
+    }
+  }
+}

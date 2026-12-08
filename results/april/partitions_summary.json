@@ -1,0 +1,98 @@
+{
+  "labels": [
+    "Advertising and marketing, including promotional offers",
+    "Closing your account",
+    "Fees or interest",
+    "Getting a credit card",
+    "Other features, terms, or problems",
+    "Problem when making payments",
+    "Problem with a purchase shown on your statement",
+    "Trouble using your card"
+  ],
+  "provenance": {
+    "source": {
+      "url": "https://files.consumerfinance.gov/f/documents/CCDB_Export_10_March_2025_through_April_2025.zip",
+      "sha256": "356822a5e9f295398f2e75bfff25b4760365845432c31e87e689be2c2c0c88ef",
+      "bytes": 68866998,
+      "members": [
+        {
+          "name": "CCDB_Export_10_March_2025_through_April_2025.csv",
+          "bytes": 452458891
+        }
+      ],
+      "retrieved_at_utc": "2026-12-08T03:09:04.575370+00:00"
+    },
+    "source_counts": {
+      "archive_records": 803073,
+      "credit_card_records": 13152
+    },
+    "narratives_in_dates": 5957,
+    "exclusions": {
+      "canonical_duplicate": 205,
+      "training_conflict": 17,
+      "outside_eight_labels": 492,
+      "under_20_words": 163
+    },
+    "near_duplicate_removed": {
+      "calibration": 20,
+      "threshold_selection": 20,
+      "final_test": 37
+    },
+    "training_screening_reproduced": true,
+    "historical_reference_end": "2025-02-28",
+    "screening_training_n": 9156
+  },
+  "partitions": {
+    "calibration": {
+      "path": "data/followup_evaluation/partitions/calibration.json",
+      "sha256": "7692ad55e724b720dd881b5a7cea21a6d5b8e6cb4f7fa82545535cd906a75b86",
+      "n": 1192,
+      "class_counts": {
+        "Trouble using your card": 48,
+        "Fees or interest": 173,
+        "Problem with a purchase shown on your statement": 376,
+        "Getting a credit card": 142,
+        "Problem when making payments": 79,
+        "Other features, terms, or problems": 169,
+        "Advertising and marketing, including promotional offers": 75,
+        "Closing your account": 130
+      },
+      "date_min": "2025-03-01",
+      "date_max": "2025-03-15"
+    },
+    "threshold_selection": {
+      "path": "data/followup_evaluation/partitions/threshold_selection.json",
+      "sha256": "17e1a0791d44c169d2b221d6a085a915bc84702624613116496100d5cc201432",
+      "n": 1298,
+      "class_counts": {
+        "Getting a credit card": 153,
+        "Closing your account": 121,
+        "Fees or interest": 213,
+        "Problem with a purchase shown on your statement": 392,
+        "Other features, terms, or problems": 180,
+        "Trouble using your card": 70,
+        "Advertising and marketing, including promotional offers": 73,
+        "Problem when making payments": 96
+      },
+      "date_min": "2025-03-16",
+      "date_max": "2025-03-31"
+    },
+    "final_test": {
+      "path": "data/followup_evaluation/partitions/final_test.json",
+      "sha256": "a35335588950407e76f35462cff90d9ca88da82437ebfcb3f19fbe5399ed4421",
+      "n": 2513,
+      "class_counts": {
+        "Problem with a purchase shown on your statement": 793,
+        "Getting a credit card": 307,
+        "Fees or interest": 298,
+        "Closing your account": 272,
+        "Problem when making payments": 204,
+        "Advertising and marketing, including promotional offers": 133,
+        "Trouble using your card": 134,
+        "Other features, terms, or problems": 372
+      },
+      "date_min": "2025-04-01",
+      "date_max": "2025-04-30"
+    }
+  }
+}

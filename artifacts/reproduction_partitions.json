@@ -1,0 +1,38 @@
+{
+  "development/train": {
+    "n": 8963,
+    "ordered_ids_sha256": "e7ef04fc65f20c5dccde88bd0c122a526336a62f05bff9e1a2d1141d38084445"
+  },
+  "development/validation": {
+    "n": 1179,
+    "ordered_ids_sha256": "49c7e0091a4990a9b45a977c95d72282483e0f383ac523e566306b01b73ac9db"
+  },
+  "development/pilot_evaluation": {
+    "n": 1296,
+    "ordered_ids_sha256": "9152cc5681ea07a49ae5b92f59bc04efec3f3f55be6965140c3b098f551f698a"
+  },
+  "historical/calibration": {
+    "n": 1321,
+    "ordered_ids_sha256": "719f7a560e157212ea9caa60f8945faa96ac5cf2c32faa5f125e7d4116495b20"
+  },
+  "historical/threshold_selection": {
+    "n": 1783,
+    "ordered_ids_sha256": "d508da784f7d612b0b182632c0d9d4b7208f098eb254bdbaebf65aaac43e458e"
+  },
+  "historical/final_test": {
+    "n": 2354,
+    "ordered_ids_sha256": "e9641c2a08cdcbfad2ef5a6240e225b3ac3ddb29a8627ff8bf76b53a0256ee57"
+  },
+  "april/calibration": {
+    "n": 1192,
+    "ordered_ids_sha256": "b63c12e06669bb85f6758cefd0135b06d3ed2952a05ea6360dbab6555df2a523"
+  },
+  "april/threshold_selection": {
+    "n": 1298,
+    "ordered_ids_sha256": "c96b59ae1abd1cd83196ad62f8d3ca14b5fd497c93dcec37738457a3b3047144"
+  },
+  "april/final_test": {
+    "n": 2513,
+    "ordered_ids_sha256": "f98112e1bcb361f8392f7daf1af56908d4d888e554f6a1a7a562d51a1010a0e7"
+  }
+}
