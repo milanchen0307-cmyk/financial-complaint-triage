@@ -3,10 +3,13 @@ from http.server import ThreadingHTTPServer
 import json
 from pathlib import Path
 import threading
+import time
 
 import pytest
 from demo.runtime import Runtime
 from demo.server import make_handler
+from demo.batch import BatchService
+from demo.runtime import route_scores
 
 
 @pytest.fixture
@@ -59,3 +62,35 @@ def test_invalid_inputs_and_missing_assets_have_clear_statuses(server):
     assert request(server,'POST','/api/predict','{',headers)[0] == 400
     assert request(server,'POST','/api/predict','{}',{'Content-Type':'text/plain'})[0] == 415
     assert request(server,'POST','/api/predict','x'*100001,headers)[0] == 413
+
+
+def test_batch_import_review_export_and_delete_over_http(tmp_path):
+    runtime=Runtime(Path(__file__).resolve().parents[1])
+    runtime.predict=lambda p: dict(route_scores([0]*8,runtime.manifest,p['model'],p['target']),tokens=30,truncated=False)
+    batches=BatchService(runtime,tmp_path/'review.sqlite3')
+    http=ThreadingHTTPServer(('127.0.0.1',0),make_handler(runtime,batches))
+    thread=threading.Thread(target=http.serve_forever,daemon=True);thread.start()
+    port=http.server_port;headers={'Content-Type':'application/json'}
+    try:
+        assert request(port,'GET','/batch')[0]==200
+        payload=dict(csv='complaint_id,narrative\nx1,My credit card was closed without any explanation.\n',model='bilstm',target='0.7')
+        status,body=request(port,'POST','/api/batches',json.dumps(payload),headers)
+        assert status==201
+        batch_id=json.loads(body)['id'];endpoint='/api/batches/'+batch_id
+        deadline=time.monotonic()+5
+        while time.monotonic()<deadline:
+            data=json.loads(request(port,'GET',endpoint)[1])
+            if not data['active']: break
+            time.sleep(.02)
+        assert data['counts']['needs_review']==1
+        review=dict(category=data['policy']['labels'][1],note='Checked.',version=data['records'][0]['version'])
+        status,body=request(port,'POST',endpoint+'/records/1/review',json.dumps(review),headers)
+        assert status==200 and json.loads(body)['counts']['reviewed']==1
+        assert request(port,'POST',endpoint+'/records/1/review',json.dumps(review),headers)[0]==409
+        status,body=request(port,'GET',endpoint+'/export')
+        assert status==200 and 'Checked.' in body.decode('utf-8-sig')
+        assert request(port,'GET','/data/review/workspace.sqlite3')[0]==404
+        assert request(port,'POST',endpoint+'/delete','{}',headers)[0]==200
+        assert request(port,'GET',endpoint)[0]==404
+    finally:
+        http.shutdown();http.server_close();thread.join();batches.close()

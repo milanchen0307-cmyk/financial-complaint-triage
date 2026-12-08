@@ -16,17 +16,26 @@ uv run python scripts/install_assets.py ../financial-complaint-triage-models.zip
 uv run python -m demo.server --device cpu
 ```
 
-Open **http://127.0.0.1:8765**. The application runs locally; no API key or external model service is required. CPU inference is supported. Omit `--device cpu` to use CUDA automatically when available. The first prediction loads and verifies model weights and may take a moment.
+Open **http://127.0.0.1:8765** for model exploration or **http://127.0.0.1:8765/batch** for the batch review workspace. The application runs locally; no API key or external model service is required. CPU inference is supported. Omit `--device cpu` to use CUDA automatically when available. The first prediction loads and verifies model weights and may take a moment.
 
 Download **financial-complaint-triage-models.zip** from the [v1.0.0 release](https://github.com/milanchen0307-cmyk/financial-complaint-triage/releases/tag/v1.0.0) for live predictions. It contains the three frozen classifiers and their tokenizer/configuration, not complaint data. Its SHA-256 and inventory are recorded in [the bundle manifest](artifacts/model_bundle.json). Keep it beside the checkout or supply its actual path. Large weights are distributed as a Release asset and excluded from Git history. Without the bundle, the page still displays saved evaluation evidence and an installation message.
 
-The interface supports three frozen policy targets (50%, 70%, 90%), synthetic examples, calibrated category probabilities, the exact acceptance cutoff, truncation warnings, and saved performance charts. The target is a historical calibration-period setting, not a promise of coverage on new input. Input text is not saved or logged. Do not enter identifying information. This is a localhost course demonstration, not a production service.
+The interface supports three frozen policy targets (50%, 70%, 90%), synthetic examples, calibrated category probabilities, the exact acceptance cutoff, truncation warnings, and saved performance charts. The target is a historical calibration-period setting, not a promise of coverage on new input. Single-complaint predictions are not saved. **Batch imports and review history are saved locally** in the ignored `data/review/workspace.sqlite3` database; neither mode logs narrative text. Do not enter identifying information. This is a localhost course demonstration, not a production service.
+
+## Batch review workflow
+
+1. Open **Batch review**, download the synthetic CSV template or choose **Use synthetic sample**.
+2. Select an existing frozen model and coverage target, then **Import and classify**. CSV imports accept up to 100 rows and 2 MiB, with headers `complaint_id,narrative`.
+3. Filter **Needs review**, open a complaint, confirm or correct its category, and optionally record a note. Accepted predictions are also available for manual checks.
+4. Choose **Export CSV** to download all records, including original predictions, human decisions, processing statuses, review history and policy provenance. Unresolved records have no final category.
+
+Progress survives page refresh. Interrupted predictions are marked as errors after a server restart and can be retried using the same frozen policy. Completed reviews remain intact. Delete a completed batch from the workspace when it is no longer needed. See [workflow details and limitations](docs/BATCH_WORKFLOW.md).
 
 ## What is included
 
 | Location | Purpose |
 |---|---|
-| `demo/` | Inference-only web interface and local server |
+| `demo/` | Frozen inference, local batch review, and web interface |
 | `artifacts/` | Exact model hashes, calibrated policies, and source archive metadata |
 | `triage/` | PyTorch BiLSTM, calibration, selective metrics, and experiment utilities |
 | `scripts/` | Asset installation and original development/training entry points |

@@ -7,6 +7,7 @@ Coding-agent assistance was used for project scoping, Python/PyTorch implementat
 - Implementing the lexical and neural pipelines, chronological partition checks, temperature calibration, and selective metrics.
 - Running the bounded validation experiments and organizing model comparisons without changing the final-test partition for tuning.
 - Building an inference-only interface with fixed policy presets, checksum-verified assets, and saved aggregate evidence.
+- Extending the interface with CSV import, persistent local review, version-checked human decisions, and traceable exports while keeping model outputs unchanged.
 - Drafting documentation and locating primary literature for the related-work section.
 
 ## Review and limitations
