@@ -70,11 +70,12 @@ def test_extra_partition_and_cross_split_duplicate_rejected(tmp_path):
     with pytest.raises(ValueError): load_inputs(tmp_path,smoke=True)
 
 
-def test_mlm_mask_excludes_special_and_padding_tokens():
+def test_mlm_mask_excludes_special_and_padding_tokens(tmp_path):
     import torch
-    from transformers import AutoTokenizer, DataCollatorForLanguageModeling
-    from scripts.train_neural import MODEL_DIR
-    tok=AutoTokenizer.from_pretrained(MODEL_DIR,local_files_only=True)
+    from transformers import DistilBertTokenizerFast, DataCollatorForLanguageModeling
+    vocab=tmp_path/'vocab.txt'
+    vocab.write_text('[PAD]\n[UNK]\n[CLS]\n[SEP]\n[MASK]\ncredit\ncard\npayment\n',encoding='utf8')
+    tok=DistilBertTokenizerFast(vocab_file=str(vocab))
     encoded=tok(['credit card payment']*4,padding='max_length',max_length=32,return_tensors='pt')
     collator=DataCollatorForLanguageModeling(tok,mlm_probability=1.)
     batch=collator([{k:v[i] for k,v in encoded.items()} for i in range(4)])
