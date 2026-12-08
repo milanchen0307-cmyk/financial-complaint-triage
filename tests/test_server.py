@@ -87,8 +87,18 @@ def test_batch_import_review_export_and_delete_over_http(tmp_path):
         status,body=request(port,'POST',endpoint+'/records/1/review',json.dumps(review),headers)
         assert status==200 and json.loads(body)['counts']['reviewed']==1
         assert request(port,'POST',endpoint+'/records/1/review',json.dumps(review),headers)[0]==409
+        for outcome in ['unable_to_determine','out_of_scope']:
+            current=json.loads(request(port,'GET',endpoint)[1])['records'][0]
+            payload=dict(category=None,outcome=outcome,note='Checked.',version=current['version'])
+            status,body=request(port,'POST',endpoint+'/records/1/review',json.dumps(payload),headers)
+            assert status==200
+            saved=json.loads(body)['records'][0]
+            assert saved['status']==outcome and saved['final_category'] is None
+            assert saved['reviews'][-1]['outcome']==outcome
+            invalid=dict(payload,category=data['policy']['labels'][0],version=saved['version'])
+            assert request(port,'POST',endpoint+'/records/1/review',json.dumps(invalid),headers)[0]==400
         status,body=request(port,'GET',endpoint+'/export')
-        assert status==200 and 'Checked.' in body.decode('utf-8-sig')
+        assert status==200 and 'Checked.' in body.decode('utf-8-sig') and 'out_of_scope' in body.decode('utf-8-sig')
         assert request(port,'GET','/data/review/workspace.sqlite3')[0]==404
         assert request(port,'POST',endpoint+'/delete','{}',headers)[0]==200
         assert request(port,'GET',endpoint)[0]==404

@@ -122,8 +122,8 @@ def make_handler(runtime, batches=None):
                     else:
                         batches.store.delete(batch_id); self.send(200,{'deleted':True})
                 else:
-                    if not isinstance(payload,dict) or set(payload)!={'category','note','version'}:
-                        raise ValueError('Provide only category, note and version.')
+                    if not isinstance(payload,dict) or set(payload) not in ({'category','note','version'},{'category','note','version','outcome'}):
+                        raise ValueError('Provide category, note, version and optionally outcome.')
                     self.send(200,batches.store.review(batch_id,int(row_id),**payload))
             except Conflict as exc:
                 self.send(409, {'error':str(exc)})

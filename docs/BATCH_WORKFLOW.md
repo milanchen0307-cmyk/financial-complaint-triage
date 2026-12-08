@@ -21,11 +21,17 @@ The included template contains synthetic examples, not test complaints. The sele
 | Automatic | Confidence met the batch's fixed cutoff | Model category; not necessarily human-reviewed |
 | Needs review | Confidence fell below the cutoff | Empty until a person confirms a category |
 | Reviewed | A person explicitly saved a category | Saved human decision |
+| Unable to determine | A person reviewed the text but could not assign a category | Empty |
+| Out of scope | A person judged the complaint outside the eight issue categories | Empty |
 | Error | Inference failed or was interrupted | Empty |
 
 Records are processed sequentially by a background worker. The page polls for progress. Up to five active batches can be queued; only the latest 100 batches are listed in the selector. After processing, select a record to inspect its full narrative, original prediction, confidence, cutoff and any truncation warning. Confirming an unchanged category still counts as an explicit human review. Automatically classified records may also be reviewed and corrected.
 
-Every review stores the chosen category, optional note and UTC timestamp. Later revisions append to the review history. Original model probabilities and the original automatic/referral decision are preserved. A record version check prevents a stale page from silently overwriting a newer review. Human decisions are judgments, not independently verified ground truth, and are not fed back into the model or added to research evaluation metrics.
+Every review stores its outcome, the category when one is assigned, an optional note and a UTC timestamp. Later revisions append to the review history. Original model probabilities and the original automatic/referral decision are preserved. A record version check prevents a stale page from silently overwriting a newer review. Human decisions are judgments, not independently verified ground truth, and are not fed back into the model or added to research evaluation metrics.
+
+Choose a **Review outcome** before saving: assign one of the eight categories, **Unable to determine**, or **Out of scope (outside the eight categories)**. The last two outcomes disable category selection and save no final category. They are human judgments, not automatic out-of-distribution detection or complaint resolution. Both have separate queue filters and counts, and can later be revised to another outcome or a category. Reviewing an automatically accepted record this way clears its final category but preserves the original prediction and routing decision.
+
+On startup, an additive database migration labels existing review-history entries as `categorized`; existing decisions and timestamps remain intact. The API accepts the optional `outcome` field (`categorized`, `unable_to_determine`, `out_of_scope`). Older category-only requests continue to work. Non-category outcomes require a null or empty `category`; contradictory combinations are rejected without saving anything.
 
 ## Refresh, restart and retry
 
@@ -33,7 +39,7 @@ Refreshing the page does not lose imported records or saved reviews. On server s
 
 ## Export
 
-**Export CSV** includes all records in the selected batch, regardless of the visible filter. It includes complaint text and IDs, status, model and policy hashes, target, temperature, cutoff, predicted category and confidence, original routing decision, final category, review time/note/history, truncation and error status. Pending, referred-but-unreviewed and failed records retain an empty final category. An export taken during processing is a snapshot, not a claim that the batch is complete.
+**Export CSV** includes all records in the selected batch, regardless of the visible filter. It includes complaint text and IDs, status, model and policy hashes, target, temperature, cutoff, predicted category and confidence, original routing decision, final category, review time/note/history, truncation and error status. An appended `review_outcome` column identifies the latest human decision; it is empty for records without a human review. Each history event also contains its outcome. Pending, referred-but-unreviewed, failed, unable-to-determine and out-of-scope records have an empty final category; their explicit statuses distinguish them. An export taken during processing is a snapshot, not a claim that the batch is complete.
 
 CSV output uses UTF-8 with a byte-order mark for spreadsheet compatibility. Potential spreadsheet formulas are prefixed with an apostrophe, which may appear when reading the CSV programmatically. Import consumes only the two-column input format; the richer results export is not a re-import format.
 

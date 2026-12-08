@@ -28,7 +28,7 @@ The interface supports three frozen policy targets (50%, 70%, 90%), synthetic ex
 
 1. Open **Batch review**, download the synthetic CSV template or choose **Use synthetic sample**.
 2. Select an existing frozen model and coverage target, then **Import and classify**. CSV imports accept up to 100 rows and 2 MiB, with headers `complaint_id,narrative`.
-3. Filter **Needs review**, open a complaint, confirm or correct its category, and optionally record a note. Accepted predictions are also available for manual checks.
+3. Filter **Needs review**, open a complaint, and choose a review outcome: assign a category, **Unable to determine**, or **Out of scope**. Optionally record a note. The last two outcomes leave the final category empty and have separate filters; all outcomes can be revised. Accepted predictions are also available for manual checks.
 4. Choose **Export CSV** to download all records, including original predictions, human decisions, processing statuses, review history and policy provenance. Unresolved records have no final category.
 
 Progress survives page refresh. Interrupted predictions are marked as errors after a server restart and can be retried using the same frozen policy. Completed reviews remain intact. Delete a completed batch from the workspace when it is no longer needed. See [workflow details and limitations](docs/BATCH_WORKFLOW.md).

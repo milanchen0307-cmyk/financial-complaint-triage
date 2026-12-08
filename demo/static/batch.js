@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
-const names = {queued:'Queued',processing:'Processing',auto_classified:'Automatic',needs_review:'Needs review',reviewed:'Reviewed',error:'Error'};
+const names = {queued:'Queued',processing:'Processing',auto_classified:'Automatic',needs_review:'Needs review',reviewed:'Reviewed',unable_to_determine:'Unable to determine',out_of_scope:'Out of scope',error:'Error'};
+const outcomeNames = {categorized:'Category assigned',unable_to_determine:'Unable to determine',out_of_scope:'Out of scope'};
 const percent = n => (100*n).toFixed(1)+'%';
 const dateText = value => new Date(value).toLocaleString('en-US');
 let batch=null, selectedRow=null, detailKey='', sample=null, fetching=false, saving=false;
@@ -45,14 +46,14 @@ function render() {
   $('batch-progress').max=batch.total; $('batch-progress').value=batch.total-pending;
   $('progress-text').textContent=`${batch.total-pending} / ${batch.total} processed${batch.counts.error ? ' (including errors)' : ''}`;
   $('batch-counts').replaceChildren();
-  for(const [key,label] of [['auto_classified','automatic'],['needs_review','need review'],['reviewed','reviewed'],['error','errors']]) {
+  for(const [key,label] of [['auto_classified','automatic'],['needs_review','need review'],['reviewed','reviewed with category'],['unable_to_determine','unable to determine'],['out_of_scope','out of scope'],['error','errors']]) {
     const item=element('span'); item.append(element('strong',batch.counts[key]),document.createTextNode(label)); $('batch-counts').append(item);
   }
   $('retry-errors').disabled=batch.active || !batch.counts.error;
   $('delete-batch').disabled=batch.active;
   $('export-batch').href='/api/batches/'+batch.id+'/export';
-  const unresolved=pending+batch.counts.needs_review+batch.counts.error;
-  $('export-note').textContent=unresolved ? `Export includes all ${batch.total} records. ${unresolved} unresolved records will have an empty final category and an explicit status.` : 'All records have a final category. Automatically classified records have not necessarily been checked by a person.';
+  const withoutCategory=batch.records.filter(r=>!r.final_category).length;
+  $('export-note').textContent=withoutCategory ? `Export includes all ${batch.total} records. ${withoutCategory} have no final category, including ${batch.counts.unable_to_determine} reviewed as unable to determine and ${batch.counts.out_of_scope} reviewed as out of scope. Their outcomes and original predictions are retained.` : 'All records have a final category. Automatically classified records have not necessarily been checked by a person.';
   renderRows();renderDetail();
 }
 
@@ -89,12 +90,25 @@ function renderDetail() {
     $('record-truncated').hidden=!prediction.truncated;
     $('final-category').replaceChildren(...batch.policy.labels.map(label=>new Option(label,label)));
     $('final-category').value=r.final_category || prediction.category;
+    $('review-outcome').value=['unable_to_determine','out_of_scope'].includes(r.status) ? r.status : 'categorized';
     $('review-note').value=r.review_note;
-    $('save-review').textContent=r.status==='reviewed' ? 'Save revised review' : 'Confirm reviewed category';
+    updateOutcome();
   }
   $('review-history').hidden=!r.reviews.length;$('history-list').replaceChildren();
-  for(const event of r.reviews) $('history-list').append(element('li',`${dateText(event.reviewed_at)} - ${event.category}${event.note ? '\n'+event.note : ''}`));
+  for(const event of r.reviews) {
+    const decision=(event.outcome || 'categorized')==='categorized' ? event.category : outcomeNames[event.outcome];
+    $('history-list').append(element('li',`${dateText(event.reviewed_at)} - ${decision}${event.note ? '\n'+event.note : ''}`));
+  }
 }
+
+function updateOutcome() {
+  const categorized=$('review-outcome').value==='categorized';
+  $('final-category-field').hidden=!categorized;
+  $('final-category').disabled=!categorized;
+  $('outcome-help').textContent=categorized ? 'Confirm or correct one of the eight issue categories.' : 'This saves your review without a final category. It does not change or validate the model prediction.';
+  $('save-review').textContent=selectedRecord()?.reviewed_at ? 'Save revised review' : categorized ? 'Confirm reviewed category' : 'Save review outcome';
+}
+$('review-outcome').addEventListener('change',updateOutcome);
 
 $('choose-file').addEventListener('click',()=>$('csv-file').click());
 $('csv-file').addEventListener('change',()=>{ sample=null; $('file-name').textContent=$('csv-file').files[0]?.name || 'No file selected'; $('file-description').textContent='UTF-8 CSV with complaint_id,narrative. Up to 100 rows and 2 MiB.'; });
@@ -134,7 +148,8 @@ $('status-filter').addEventListener('change',()=>{if(batch) renderRows();});
 $('review-form').addEventListener('submit',async event=>{
   event.preventDefault();const record=selectedRecord();if(!record || saving) return;
   const batchId=batch.id,rowId=record.row_id;
-  const payload={category:$('final-category').value,note:$('review-note').value,version:record.version};
+  const outcome=$('review-outcome').value;
+  const payload={category:outcome==='categorized' ? $('final-category').value : null,outcome,note:$('review-note').value,version:record.version};
   selectionEpoch++;
   saving=true;$('save-review').disabled=true;
   try {
@@ -145,7 +160,9 @@ $('review-form').addEventListener('submit',async event=>{
       const conflictEpoch=selectionEpoch;
       await loadBatch(true);
       if(batch?.id===batchId && selectedRow===rowId && selectionEpoch===conflictEpoch) {
-        $('final-category').value=payload.category;$('review-note').value=payload.note;
+        $('review-outcome').value=payload.outcome;
+        if(payload.category!==null) $('final-category').value=payload.category;
+        $('review-note').value=payload.note;updateOutcome();
         $('review-message').textContent='Another review changed this record. Latest history loaded; your draft is retained. Inspect it before saving again.';
       }
     } else if(batch?.id===batchId && selectedRow===rowId) $('review-message').textContent=error.message;

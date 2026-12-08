@@ -43,6 +43,54 @@ def finish(store, batch_id, scores):
     return record
 
 
+@pytest.mark.parametrize('outcome',['unable_to_determine','out_of_scope'])
+def test_non_category_review_persists_exports_and_can_be_revised(store,outcome):
+    batch=store.create(CSV,'bilstm','0.7')
+    finish(store,batch['id'],[10.]+[0.]*7)
+    record=store.get(batch['id'])['records'][0]
+    original=record['prediction']
+    changed=store.review(batch['id'],1,None,'Needs specialist judgment.',record['version'],outcome=outcome)
+    r=changed['records'][0]
+    assert r['status']==outcome and r['final_category'] is None
+    assert changed['counts'][outcome]==1 and r['prediction']==original
+    assert r['reviews'][0]['outcome']==outcome and r['reviews'][0]['category']==''
+    with pytest.raises(Conflict):store.review(batch['id'],1,None,'Stale',record['version'],outcome=outcome)
+    reopened=BatchStore(store.path,store.manifest)
+    assert reopened.get(batch['id'])['records'][0]['status']==outcome
+    exported=list(csv.DictReader(io.StringIO(reopened.export(batch['id']).decode('utf-8-sig'))))[0]
+    assert exported['review_outcome']==outcome and exported['final_category']==''
+    assert exported['predicted_category']==original['category']
+    assert json.loads(exported['review_history'])[0]['outcome']==outcome
+    revised=reopened.review(batch['id'],1,store.manifest['labels'][1],'Now categorized.',r['version'])['records'][0]
+    assert revised['status']=='reviewed' and revised['final_category']==store.manifest['labels'][1]
+    assert [x['outcome'] for x in revised['reviews']]==[outcome,'categorized']
+    final=reopened.review(batch['id'],1,None,'Outside the scope.',revised['version'],outcome='out_of_scope')['records'][0]
+    assert final['final_category'] is None and len(final['reviews'])==3
+
+
+@pytest.mark.parametrize('outcome,category',[('unknown',None),('categorized',None),('unable_to_determine','label'),('out_of_scope','label'),([],None)])
+def test_invalid_review_outcome_is_atomic(store,outcome,category):
+    batch=store.create(CSV,'bilstm','0.7');finish(store,batch['id'],[0.]*8)
+    r=store.get(batch['id'])['records'][0]
+    if category=='label':category=store.manifest['labels'][0]
+    with pytest.raises(ValueError):store.review(batch['id'],1,category,'',r['version'],outcome=outcome)
+    assert store.get(batch['id'])['records'][0]==r
+
+
+def test_legacy_review_history_migrates_without_losing_decisions(store):
+    batch=store.create(CSV,'bilstm','0.7');finish(store,batch['id'],[0.]*8)
+    r=store.get(batch['id'])['records'][0]
+    store.review(batch['id'],1,store.manifest['labels'][0],'Original review.',r['version'])
+    with store.connection() as db:
+        if 'outcome' in {r['name'] for r in db.execute('PRAGMA table_info(reviews)')}:
+            db.execute('ALTER TABLE reviews DROP COLUMN outcome')
+    migrated=BatchStore(store.path,store.manifest)
+    r=migrated.get(batch['id'])['records'][0]
+    assert r['reviews'][0]['outcome']=='categorized'
+    assert r['reviews'][0]['note']=='Original review.' and r['final_category']==store.manifest['labels'][0]
+    assert BatchStore(store.path,store.manifest).get(batch['id'])['records'][0]==r
+
+
 def test_review_preserves_prediction_and_records_history(store):
     batch=store.create(CSV,'bilstm','0.7')
     first=finish(store,batch['id'],[0]*8)

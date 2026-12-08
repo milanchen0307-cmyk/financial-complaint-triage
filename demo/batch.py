@@ -15,7 +15,8 @@ import uuid
 
 from demo.runtime import validate_request
 
-STATUSES = ('queued','processing','auto_classified','needs_review','reviewed','error')
+STATUSES = ('queued','processing','auto_classified','needs_review','reviewed','unable_to_determine','out_of_scope','error')
+REVIEW_OUTCOMES = ('categorized','unable_to_determine','out_of_scope')
 
 
 class Conflict(ValueError):
@@ -113,6 +114,10 @@ class BatchStore:
                     reviewed_at TEXT NOT NULL, category TEXT NOT NULL, note TEXT NOT NULL,
                     FOREIGN KEY(batch_id,row_id) REFERENCES records(batch_id,row_id) ON DELETE CASCADE);
             ''')
+            # Additive migration: existing reviews were all category assignments.
+            columns={r['name'] for r in db.execute('PRAGMA table_info(reviews)')}
+            if 'outcome' not in columns:
+                db.execute("ALTER TABLE reviews ADD COLUMN outcome TEXT NOT NULL DEFAULT 'categorized'")
             db.execute("UPDATE records SET status='error',error=?,version=version+1 WHERE status IN ('queued','processing')",
                        ('Processing was interrupted. Retry failed records to continue.',))
 
@@ -162,7 +167,7 @@ class BatchStore:
             db.execute('BEGIN')
             b=self._batch(db,batch_id);b['policy']=json.loads(b['policy'])
             records=[dict(r) for r in db.execute('SELECT * FROM records WHERE batch_id=? ORDER BY row_id',(batch_id,))]
-            events=db.execute('SELECT row_id,reviewed_at,category,note FROM reviews WHERE batch_id=? ORDER BY id',(batch_id,)).fetchall()
+            events=db.execute('SELECT row_id,reviewed_at,category,note,outcome FROM reviews WHERE batch_id=? ORDER BY id',(batch_id,)).fetchall()
         for r in records:
             r['prediction']=json.loads(r['prediction']) if r['prediction'] else None
             r['reviews']=[dict(e) for e in events if e['row_id']==r['row_id']]
@@ -205,7 +210,10 @@ class BatchStore:
             db.execute("UPDATE records SET status='error',error=?,version=version+1 WHERE batch_id=? AND status IN ('queued','processing')",
                        ('Batch processing was interrupted. Retry failed records to continue.',batch_id))
 
-    def review(self,batch_id,row_id,category,note,version):
+    def review(self,batch_id,row_id,category,note,version,outcome='categorized'):
+        if outcome not in REVIEW_OUTCOMES: raise ValueError('Choose a listed review outcome.')
+        if outcome!='categorized' and category not in (None,''):
+            raise ValueError('A non-category review outcome must leave the category empty.')
         if not isinstance(note,str) or len(note)>2000 or '\x00' in note:
             raise ValueError('Review note must be text of at most 2,000 characters.')
         if type(version) is not int: raise ValueError('Invalid record version.')
@@ -213,13 +221,16 @@ class BatchStore:
         with self.connection() as db:
             db.execute('BEGIN IMMEDIATE')
             b=self._batch(db,batch_id)
-            if category not in json.loads(b['policy'])['labels']: raise ValueError('Choose a listed category.')
-            changed=db.execute('''UPDATE records SET status='reviewed',final_category=?,reviewed_at=?,review_note=?,version=version+1
-                WHERE batch_id=? AND row_id=? AND version=? AND status IN ('auto_classified','needs_review','reviewed')''',
-                (category,stamp,note,batch_id,row_id,version)).rowcount
+            if outcome=='categorized' and category not in json.loads(b['policy'])['labels']:
+                raise ValueError('Choose a listed category.')
+            final_category=category if outcome=='categorized' else None
+            status='reviewed' if outcome=='categorized' else outcome
+            changed=db.execute('''UPDATE records SET status=?,final_category=?,reviewed_at=?,review_note=?,version=version+1
+                WHERE batch_id=? AND row_id=? AND version=? AND status IN ('auto_classified','needs_review','reviewed','unable_to_determine','out_of_scope')''',
+                (status,final_category,stamp,note,batch_id,row_id,version)).rowcount
             if changed!=1: raise Conflict('This record changed or is not ready for review. Refresh and try again.')
-            db.execute('INSERT INTO reviews(batch_id,row_id,reviewed_at,category,note) VALUES(?,?,?,?,?)',
-                       (batch_id,row_id,stamp,category,note))
+            db.execute('INSERT INTO reviews(batch_id,row_id,reviewed_at,category,note,outcome) VALUES(?,?,?,?,?,?)',
+                       (batch_id,row_id,stamp,final_category or '',note,outcome))
         return self.get(batch_id)
 
     def retry(self,batch_id):
@@ -241,7 +252,7 @@ class BatchStore:
         b=self.get(batch_id);policy=b['policy'];out=io.StringIO(newline='')
         columns=['complaint_id','narrative','status','model','model_sha256','policy_sha256','target_coverage',
                  'temperature','threshold','predicted_category','confidence','initial_route','final_category',
-                 'reviewed_at','review_note','review_count','review_history','truncated','error']
+                 'reviewed_at','review_note','review_count','review_history','truncated','error','review_outcome']
         writer=csv.DictWriter(out,fieldnames=columns,quoting=csv.QUOTE_ALL);writer.writeheader()
         for r in b['records']:
             prediction=r['prediction'] or {}
@@ -251,7 +262,8 @@ class BatchStore:
                 predicted_category=prediction.get('category'),confidence=prediction.get('confidence'),
                 initial_route=prediction.get('decision'),final_category=r['final_category'],
                 reviewed_at=r['reviewed_at'],review_note=r['review_note'],review_count=len(r['reviews']),
-                review_history=json.dumps(r['reviews'],ensure_ascii=True),truncated=prediction.get('truncated'),error=r['error'])
+                review_history=json.dumps(r['reviews'],ensure_ascii=True),truncated=prediction.get('truncated'),error=r['error'],
+                review_outcome='categorized' if r['status']=='reviewed' else r['status'] if r['status'] in REVIEW_OUTCOMES else '')
             writer.writerow({k:safe_cell(v) for k,v in row.items()})
         return out.getvalue().encode('utf-8-sig')
 
