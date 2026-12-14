@@ -2,11 +2,45 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+from unittest.mock import Mock
 
 import numpy as np
 import pytest
 
-from demo.runtime import load_manifest, route_scores, validate_request, verify_assets
+from demo.runtime import Runtime, load_manifest, research_manifest, route_scores, validate_request, verify_assets
+
+
+def test_research_uses_march_policies_without_changing_the_original():
+    root = Path(__file__).resolve().parents[1]
+    original = load_manifest(root)
+    snapshot = copy.deepcopy(original)
+    research = research_manifest(root, original)
+    april = json.loads((root/'results/april/final_results.json').read_text())
+    march = json.loads((root/'results/april/policies.json').read_text())
+    assert research['labels'] == april['labels']
+    for key, model in research['models'].items():
+        expected = april['models'][key]['calibrated']
+        assert model['temperature'] == march['models'][key]['fit']['temperature']
+        for target in original['targets']:
+            result = route_scores(np.arange(8), research, key, target)
+            assert result['threshold'] == expected['thresholds'][target]['threshold']
+    assert research['models']['tapt']['selected_epoch'] == 4
+    assert research['models']['transformer']['selected_epoch'] == 6
+    assert original == snapshot
+
+
+def test_policy_switch_reuses_scores_without_reusing_cutoffs(monkeypatch):
+    runtime = Runtime(Path(__file__).resolve().parents[1])
+    classifier = Mock()
+    classifier.decision_function.return_value = np.arange(8)[None, :]
+    monkeypatch.setattr(runtime, '_load', Mock(return_value={'vectorizer': Mock(), 'classifier': classifier}))
+    data = dict(text='I would like to dispute a duplicate charge.', target='0.7', model='tfidf_full')
+    first = runtime.predict(data)
+    later = runtime.predict_research(dict(data, model='tfidf'))
+    assert later['policy_month'] == 'March 2025'
+    assert later['threshold'] != first['threshold']
+    assert later['confidence'] != first['confidence']
+    assert runtime.predict(data) == first
 
 
 def manifest_fixture(tmp_path):

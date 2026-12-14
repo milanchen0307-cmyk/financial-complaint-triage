@@ -1,34 +1,91 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>When should AI escalate?</title><link rel="stylesheet" href="/style.css"></head>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Single complaint | Complaint Triage Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/shared.js" defer></script><script src="/app.js" defer></script>
+  <link rel="stylesheet" href="/layout.css">
+</head>
 <body>
-<header><a class="brand" href="/">Complaint triage lab</a><nav aria-label="Page sections"><a href="#workspace">Try a complaint</a><a href="/batch">Batch review</a><a href="#evidence">View the evidence</a></nav></header>
+<!-- navigation -->
 <main>
-  <section class="intro"><h1>When should AI<br>escalate?</h1><div><p class="lead">A category prediction is only part of the decision.</p><p>Explore how three trained models classify credit-card complaints and flag uncertain predictions for review.</p><p class="scope">Eight recorded issue categories. Fixed models. Frozen referral policies.</p></div></section>
-  <section id="workspace" class="workspace" aria-labelledby="workspace-title">
+  <div class="intro row">
+    <div><h1>Single complaint</h1>
+      <p>Classify a credit card complaint and check whether it needs human review.</p>
+    </div>
+    <div class="periods mode-select" role="group" aria-label="Model set">
+      <button id="original-mode" type="button" aria-pressed="true">Original models</button>
+      <button id="research-mode" type="button" aria-pressed="false">Research models</button>
+    </div>
+  </div>
+  <p id="research-note" class="research-note" hidden>April study · March calibration and cutoffs. TAPT is available for single complaints only. <a href="/methodology#policies">How the studies differ</a></p>
+  <section id="workspace" class="workspace sheet" aria-label="Complaint classification">
     <form id="prediction-form">
-      <h2 id="workspace-title">Try a complaint</h2><label for="complaint">Complaint narrative</label>
-      <textarea id="complaint" rows="9" maxlength="20000" placeholder="Describe an English credit-card complaint..." required></textarea>
-      <div class="example-line"><span>Illustrative examples:</span><button type="button" class="example" data-example="purchase">Disputed purchase</button><button type="button" class="example" data-example="mixed">Payment and fees</button><button type="button" class="example" data-example="closure">Account closure</button></div>
-      <p class="hint">Examples are synthetic, not test records. Text stays on this computer and is not saved.</p>
-      <div class="controls"><div><label for="model">Model</label><select id="model"><option value="transformer_tuned">DistilBERT</option><option value="tfidf_full">TF-IDF + logistic regression</option><option value="bilstm">BiLSTM</option></select></div><div><label for="target">Target automatic classification</label><select id="target"><option value="0.5">50% - more review</option><option value="0.7" selected>70% - intermediate</option><option value="0.9">90% - less review</option></select></div></div>
-      <p class="hint">Targets were set on January data. Actual coverage on new complaints can differ.</p>
-      <button id="classify" class="primary" type="submit">Classify complaint</button>
-      <p id="message" role="status" aria-live="polite"></p>
+      <div class="row">
+        <label for="complaint" class="section-label">Complaint text</label>
+        <select id="example" aria-label="Load a synthetic example">
+          <option value="">Load example</option>
+          <option value="purchase">Disputed purchase</option>
+          <option value="mixed">Payment and fees</option>
+          <option value="closure">Account closure</option>
+        </select>
+      </div>
+      <textarea id="complaint" maxlength="20000" placeholder="Enter an English credit card complaint or load an example." required></textarea>
+      <div class="row text-meta"><span id="source"></span><button type="button" class="link" id="clear">Clear text</button></div>
+      <div class="controls">
+        <div>
+          <label for="model">Model</label>
+          <select id="model">
+            <option value="transformer_tuned">DistilBERT</option>
+            <option value="tfidf_full">TF-IDF + logistic regression</option>
+            <option value="bilstm">BiLSTM</option>
+          </select>
+        </div>
+        <fieldset><legend>Coverage target</legend>
+          <div class="segments" id="target">
+            <label><input type="radio" name="coverage" value="0.5">50%</label>
+            <label><input type="radio" name="coverage" value="0.7" checked>70%</label>
+            <label><input type="radio" name="coverage" value="0.9">90%</label>
+          </div>
+        </fieldset>
+      </div>
+      <p class="hint" id="coverage-help"></p>
+      <div class="actions">
+        <button id="classify" class="primary" type="submit">Classify complaint</button>
+        <button id="compare" type="button" class="secondary" aria-expanded="false" aria-controls="comparison">Compare all models</button>
+      </div>
+      <p id="message" role="status"></p>
+      <p id="asset-note" class="notice" hidden></p>
     </form>
-    <aside class="decision-panel" aria-labelledby="decision-heading">
-      <div id="empty-result"><span class="status-dot"></span><h2 id="decision-heading">A decision, with its uncertainty</h2><p>Enter a narrative or choose an example. The model will assign a category and compare its calibrated confidence with the frozen cutoff.</p><div class="decision-key"><span>At or above the cutoff</span><strong>Automatic classification</strong><span>Below the cutoff</span><strong>Human review suggested</strong></div></div>
-      <div id="result" hidden><div id="decision" class="decision-label"></div><h2 id="category"></h2><p id="decision-description"></p><div class="confidence-line"><span>Calibrated confidence</span><strong id="confidence"></strong></div><div class="confidence-track"><div id="confidence-fill"></div><span id="cutoff-marker" title="Frozen cutoff"></span></div><p id="cutoff-label" class="hint"></p><p id="truncation" class="notice" hidden></p><h3>Category probabilities</h3><div id="probabilities"></div><p class="hint">Confidence is a model estimate, not a guarantee that this prediction is correct.</p></div>
+    <aside class="decision-panel" aria-label="Policy and decision">
+      <div id="preview">
+        <div class="row"><h2>Policy preview</h2><span class="key-label">Saved results</span></div>
+        <p id="preview-caption" class="muted">Loading February results...</p>
+        <div id="preview-chart"></div>
+        <div id="preview-stats"></div>
+        <p class="hint" id="preview-detail"></p>
+      </div>
+      <div id="result" hidden tabindex="-1">
+        <div class="row"><span id="decision"></span><span class="muted" id="model-title"></span></div>
+        <h2 id="category"></h2>
+        <div class="row"><span>Calibrated confidence</span><strong id="confidence"></strong></div>
+        <div class="confidence-track"><div id="confidence-fill"></div><span id="cutoff-marker"></span></div>
+        <p id="cutoff-label" class="hint"></p>
+        <p id="truncation" class="notice" hidden></p>
+        <div class="row prob-heading"><h3>Category probabilities</h3><button class="link" id="expand" aria-expanded="false" aria-controls="probabilities">Show all 8</button></div>
+        <div id="probabilities"></div>
+      </div>
+      <div class="snapshot"><span id="snapshot"></span> <a href="/results" id="evidence-link">View results</a></div>
     </aside>
   </section>
-  <section id="evidence" class="evidence" aria-labelledby="evidence-title"><div class="section-heading"><div><h2 id="evidence-title">Confidence helps. Errors remain.</h2><p>Frozen February 2025 evaluation on <strong>2,354 complaints</strong>. Models and cutoffs were fixed before this period was scored.</p></div><span class="data-note">Saved evaluation results</span></div>
-    <div class="table-scroll"><table><caption>Calibrated policies at the selected target. Lower accepted error is better.</caption><thead><tr><th scope="col">Model</th><th scope="col">Macro-F1</th><th scope="col">Actual automatic coverage</th><th scope="col">Error among accepted cases</th></tr></thead><tbody id="metrics-table"></tbody></table></div>
-    <p class="hint">Actual coverages differ at a shared target. The risk-coverage curves provide a separate same-coverage diagnostic; they are not used to adjust the demo's cutoffs.</p>
-    <div class="finding"><strong>No consistent Transformer advantage.</strong><p>Temperature scaling improved probability quality, while accepted errors and difficult category boundaries persisted. Referral is a suggestion for review, not a measured resolution or cost-saving outcome.</p></div>
-    <details><summary>Risk and coverage</summary><img src="/figures/risk_coverage.png" alt="Risk-coverage curves for the three primary classifiers, before and after calibration."></details>
-    <details><summary>Probability calibration</summary><img src="/figures/reliability.png" alt="Reliability diagrams comparing raw and calibrated model probabilities."></details>
-    <details><summary>Which categories require review?</summary><img src="/figures/category_review.png" alt="Retrospective category review rates at frozen policies."><p class="hint">Groups use recorded true labels for analysis. Those labels are unknown when a new complaint arrives.</p></details>
+  <section id="comparison" class="sheet block" hidden tabindex="-1">
+    <h2>Model comparison</h2>
+    <p id="compare-caption" class="muted"></p>
+    <div id="compare-table"></div>
+    <p class="hint">Each model has its own cutoff. A higher confidence score on one complaint does not establish better overall accuracy.</p>
   </section>
-  <section class="method-note"><h2>What this demonstration does</h2><p>It assigns a recorded issue category to an English credit-card complaint. The neural models read at most 384 tokens. Calibration used January 1-15, 2025; cutoff selection used January 16-31; final testing used February. No training or threshold fitting happens in this interface.</p><p>This is a course research prototype. It does not resolve complaints, verify allegations, or measure human-review accuracy. The CFPB data is not representative of every consumer's experience.</p></section>
-</main><footer>When Should AI Escalate? &nbsp; Applied Deep Learning final project</footer><script src="/app.js"></script>
-</body></html>
+</main>
+<footer>Single complaints are processed locally and never saved. All examples are synthetic.</footer>
+</body>
+</html>

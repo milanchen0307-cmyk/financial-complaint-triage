@@ -19,6 +19,26 @@ def bundle(tmp_path, entries):
     return root, archive
 
 
+def test_separate_research_asset_does_not_replace_original(tmp_path):
+    root, archive = bundle(tmp_path, {'models/weights.pt': b'weights'})
+    install(root, archive)
+    checkpoint = 'models/selective_tapt/full/tapt/epoch_4.pt'
+    research = tmp_path/'research.zip'
+    with zipfile.ZipFile(research, 'w') as z:
+        z.writestr(checkpoint, b'research')
+    files = {checkpoint: hashlib.sha256(b'research').hexdigest()}
+    (root/'results/april').mkdir(parents=True)
+    (root/'results/april/model_manifest.json').write_text(json.dumps({
+        'models': {'tapt': checkpoint}, 'files': files}))
+    (root/'artifacts/tapt_bundle.json').write_text(json.dumps({
+        'sha256': hashlib.sha256(research.read_bytes()).hexdigest(), 'files': files}))
+    with pytest.raises(ValueError, match='checksum'):
+        install(root, archive, tapt=True)
+    install(root, research, tapt=True)
+    assert (root/checkpoint).read_bytes() == b'research'
+    assert (root/'models/weights.pt').read_bytes() == b'weights'
+
+
 def test_install_verified_assets_and_allow_identical_reinstall(tmp_path):
     root, archive = bundle(tmp_path, {'models/weights.pt': b'weights'})
     install(root, archive)

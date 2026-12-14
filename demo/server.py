@@ -7,9 +7,27 @@ import re
 from urllib.parse import urlsplit
 
 from demo.batch import BatchService, Conflict
-from demo.runtime import Runtime
+from demo.runtime import Runtime, research_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def saved_study(april=False):
+    """Expose aggregate evidence independently of the model installations."""
+    if april:
+        obj = json.loads((ROOT/'results/april/final_results.json').read_text(encoding='utf-8'))
+        keys = ('tfidf', 'transformer', 'tapt')
+        contrasts = {key: obj['comparisons'][f'calibrated/tapt_minus_{key}']['mean_equal_coverage_risk_delta']
+                     for key in ('transformer', 'tfidf')}
+    else:
+        obj = json.loads((ROOT/'results/final_evaluation.json').read_text(encoding='utf-8'))
+        keys = ('tfidf_full', 'bilstm', 'transformer_tuned')
+        paired = obj['comparisons']['transformer_tuned/calibrated minus tfidf_full/calibrated']
+        contrasts = {key: value['equal_coverage_risk_delta'] for key, value in paired.items()}
+    return dict(n=obj['n'], period='April 2025' if april else obj['period'],
+                models={k: obj['models'][k]['calibrated'] for k in keys},
+                raw_ece={k: obj['models'][k]['raw']['probability']['ece'] for k in keys},
+                contrasts=contrasts)
 
 
 def make_handler(runtime, batches=None):
@@ -67,12 +85,23 @@ def make_handler(runtime, batches=None):
             if path == '/api/config':
                 self.send(200, dict(models=runtime.manifest['models'], targets=runtime.manifest['targets'],
                                     available=runtime.availability()))
-            elif path == '/api/results':
-                obj = json.loads((ROOT/'results/final_evaluation.json').read_text())
-                self.send(200, dict(n=obj['n'], period=obj['period'], models={k:obj['models'][k]['calibrated']
-                    for k in runtime.manifest['models']}))
+            elif path == '/api/research/config':
+                try:
+                    study = research_manifest(runtime.root, runtime.manifest)
+                    self.send(200, dict(models=study['models'], targets=study['targets'],
+                                        available=runtime.availability(study)))
+                except (KeyError, ValueError, OSError):
+                    self.send(503, {'error':'March policies could not be verified. Restore the research files.'})
+            elif path in ('/api/results', '/api/results/april'):
+                self.send(200, saved_study(april=path.endswith('/april')))
             else:
                 routes = {'/':('demo/static/index.html','text/html'),
+                          '/favicon.ico':('demo/static/mark.svg','image/svg+xml'),
+                          '/results':('demo/static/results.html','text/html'),
+                          '/methodology':('demo/static/methodology.html','text/html'),
+                          '/layout.css':('demo/static/layout.css','text/css'),
+                          '/results.js':('demo/static/results.js','text/javascript'),
+                          '/shared.js':('demo/static/shared.js','text/javascript'),
                           '/batch':('demo/static/batch.html','text/html'),
                           '/batch.js':('demo/static/batch.js','text/javascript'),
                           '/batch.css':('demo/static/batch.css','text/css'),
@@ -86,13 +115,19 @@ def make_handler(runtime, batches=None):
                     self.send(404, {'error':'Page not found.'})
                     return
                 file, mime = routes[path]
-                self.send(200, (ROOT/file).read_bytes(), mime)
+                body = (ROOT/file).read_bytes()
+                if mime == 'text/html':
+                    header = (ROOT/'demo/static/header.html').read_text(encoding='utf-8')
+                    header = header.replace(f'href="{path}" class="nav-item"',
+                                            f'href="{path}" class="nav-item" aria-current="page"')
+                    body = body.replace(b'<!-- navigation -->', header.encode())
+                self.send(200, body, mime)
 
         def do_POST(self):
             if not self.local_request(): return
             path=urlsplit(self.path).path
             is_batch=path.startswith('/api/batches')
-            if path != '/api/predict' and not is_batch:
+            if path not in ('/api/predict', '/api/research/predict') and not is_batch:
                 self.send(404, {'error':'Endpoint not found.'}); return
             try:
                 size = int(self.headers.get('Content-Length', '0'))
@@ -106,6 +141,8 @@ def make_handler(runtime, batches=None):
                     self.rfile.read(size)
                     self.send(415, {'error':'Use application/json.'}); return
                 payload = json.loads(self.rfile.read(size))
+                if path == '/api/research/predict':
+                    self.send(200, runtime.predict_research(payload)); return
                 if not is_batch:
                     self.send(200, runtime.predict(payload)); return
                 if batches is None:

@@ -17,6 +17,11 @@ function element(tag,text,className) {
   const node=document.createElement(tag); if(text!==undefined) node.textContent=text;
   if(className) node.className=className; return node;
 }
+function message(target, text, error=false) {
+  const field=$(target+'-message');
+  field.classList.toggle('error',error);
+  field.textContent=text;
+}
 function badge(status) { return element('span',names[status],'status '+status); }
 function selectedRecord() { return batch?.records.find(r=>r.row_id===selectedRow); }
 
@@ -64,10 +69,15 @@ function renderRows() {
   for(const record of records) {
     const row=element('tr');if(record.row_id===selectedRow) row.className='selected';
     const main=element('td'), button=element('button',record.complaint_id,'record-button');button.type='button';
-    button.addEventListener('click',()=>{selectionEpoch++;selectedRow=record.row_id;detailKey='';renderRows();renderDetail();});
+    button.addEventListener('click',()=>{
+      selectionEpoch++;selectedRow=record.row_id;detailKey='';renderRows();renderDetail();
+      if(matchMedia('(max-width:950px)').matches) $('review-panel').scrollIntoView({block:'start'});
+    });
     main.append(button,element('span',record.prediction?.category || 'Awaiting prediction','record-category'));
     const status=element('td');status.append(badge(record.status));
-    row.append(main,element('td',record.prediction ? percent(record.prediction.confidence) : '--'),status);
+    const confidence=element('td',record.prediction ? percent(record.prediction.confidence) : '--');
+    confidence.dataset.label='Confidence';
+    row.append(main,confidence,status);
     $('record-rows').append(row);
   }
 }
@@ -81,7 +91,7 @@ function renderDetail() {
   $('record-id').textContent=r.complaint_id;$('record-status').replaceChildren(badge(r.status));
   $('record-text').textContent=r.narrative;$('record-error').hidden=!r.error;$('record-error').textContent=r.error;
   $('prediction-detail').hidden=!r.prediction;$('review-form').hidden=!r.prediction;
-  $('review-message').textContent='';
+  message('review', '');
   if(r.prediction) {
     const prediction=r.prediction;
     $('original-category').textContent=prediction.category;
@@ -115,11 +125,11 @@ $('csv-file').addEventListener('change',()=>{ sample=null; $('file-name').textCo
 $('use-sample').addEventListener('click',async()=>{
   try { const response=await fetch('/batch-template.csv');if(!response.ok) throw new Error('Could not load sample.');
     sample=await response.text();$('csv-file').value='';$('file-name').textContent='Synthetic sample';$('file-description').textContent='Synthetic sample selected: 4 illustrative complaints. No test records.';
-  } catch(error) { $('batch-message').textContent=error.message; }
+  } catch(error) { message('batch', error.message, true); }
 });
 
 $('import-form').addEventListener('submit',async event=>{
-  event.preventDefault();$('batch-message').textContent='';
+  event.preventDefault();message('batch', '');
   const file=$('csv-file').files[0], model=$('batch-model').value,target=$('batch-target').value;
   let text=sample;
   const controls=['import-button','csv-file','choose-file','use-sample','batch-model','batch-target'];
@@ -134,15 +144,15 @@ $('import-form').addEventListener('submit',async event=>{
     const created=await api('/api/batches',{csv:text,model,target});
     selectionEpoch++; selectedRow=null; detailKey='';
     await listBatches(created.id); await loadBatch();
-    $('batch-message').textContent=`Imported ${created.total} complaints. Classification runs locally; you may refresh without losing this batch.`;
+    message('batch', `Imported ${created.total} complaints. Progress is saved locally.`);
     $('queue-heading').scrollIntoView({behavior:'smooth'});
-  } catch(error) { $('batch-message').textContent=error.message; }
+  } catch(error) { message('batch', error.message, true); }
   finally { controls.forEach(id=>$(id).disabled=false); }
 });
 
 $('batch-select').addEventListener('change',async()=>{
   selectionEpoch++;batch=null;selectedRow=null;detailKey='';$('batch-workspace').hidden=true;
-  try { await loadBatch(); } catch(error) { $('batch-message').textContent=error.message; }
+  try { await loadBatch(); } catch(error) { message('batch', error.message, true); }
 });
 $('status-filter').addEventListener('change',()=>{if(batch) renderRows();});
 $('review-form').addEventListener('submit',async event=>{
@@ -154,7 +164,7 @@ $('review-form').addEventListener('submit',async event=>{
   saving=true;$('save-review').disabled=true;
   try {
     const updated=await api(`/api/batches/${batchId}/records/${rowId}/review`,payload);
-    if(batch?.id===batchId) { batch=updated;render();if(selectedRow===rowId) $('review-message').textContent='Review saved. The original model prediction is unchanged.'; }
+    if(batch?.id===batchId) { batch=updated;render();if(selectedRow===rowId) message('review', 'Review saved. The original model prediction is unchanged.'); }
   } catch(error) {
     if(error.status===409 && batch?.id===batchId && selectedRow===rowId) {
       const conflictEpoch=selectionEpoch;
@@ -163,29 +173,29 @@ $('review-form').addEventListener('submit',async event=>{
         $('review-outcome').value=payload.outcome;
         if(payload.category!==null) $('final-category').value=payload.category;
         $('review-note').value=payload.note;updateOutcome();
-        $('review-message').textContent='Another review changed this record. Latest history loaded; your draft is retained. Inspect it before saving again.';
+        message('review', 'Another review changed this record. Latest history loaded. Your draft is retained. Inspect it before saving again.', true);
       }
-    } else if(batch?.id===batchId && selectedRow===rowId) $('review-message').textContent=error.message;
+    } else if(batch?.id===batchId && selectedRow===rowId) message('review', error.message, true);
   } finally { saving=false;$('save-review').disabled=false; }
 });
 $('retry-errors').addEventListener('click',async()=>{
   if(!batch) return;
   try { await api('/api/batches/'+batch.id+'/retry',{});await loadBatch(); }
-  catch(error) { $('batch-message').textContent=error.message; }
+  catch(error) { message('batch', error.message, true); }
 });
 $('delete-batch').addEventListener('click',async()=>{
   if(!batch || !confirm('Delete this batch, its complaint text and review history from the local workspace? This cannot be undone. Export first if you need a copy.')) return;
   try {
     await api('/api/batches/'+batch.id+'/delete',{});selectionEpoch++;batch=null;selectedRow=null;detailKey='';
     sessionStorage.removeItem('triage-batch');$('batch-select').value='';
-    await listBatches();await loadBatch();$('batch-message').textContent='Batch deleted from the local workspace.';
-  } catch(error) { $('batch-message').textContent=error.message; }
+    await listBatches();await loadBatch();message('batch', 'Batch deleted from the local workspace.');
+  } catch(error) { message('batch', error.message, true); }
 });
 
 setInterval(async()=>{
   if(!batch?.active || fetching || saving) return;
   fetching=true;
-  try { await loadBatch(); } catch(error) { $('batch-message').textContent=error.message; }
+  try { await loadBatch(); } catch(error) { message('batch', error.message, true); }
   finally { fetching=false; }
 },1500);
-listBatches().then(()=>loadBatch()).catch(error=>{$('batch-message').textContent=error.message;});
+listBatches().then(()=>loadBatch()).catch(error=>{message('batch', error.message, true);});

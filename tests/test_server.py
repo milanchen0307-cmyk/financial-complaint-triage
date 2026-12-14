@@ -48,6 +48,47 @@ def test_saved_evidence_and_static_allowlist(server):
         assert request(server, 'GET', path)[0] == 404
 
 
+def test_workspace_navigation(server):
+    paths = ('/', '/batch', '/results', '/methodology')
+    for path in paths:
+        status, content = request(server, 'GET', path)
+        assert status == 200
+        page = content.decode()
+        assert page.count('aria-current="page"') == 1
+        assert f'href="{path}" class="nav-item" aria-current="page"' in page
+        for destination in paths:
+            assert f'href="{destination}" class="nav-item"' in page
+    for asset in ('/style.css', '/layout.css', '/batch.css', '/shared.js', '/app.js', '/batch.js', '/results.js'):
+        assert request(server, 'GET', asset)[0] == 200
+
+
+def test_independent_results_are_read_only_and_separate_from_batch_models(server):
+    status, content = request(server, 'GET', '/api/results/april')
+    assert status == 200
+    study = json.loads(content)
+    assert study['n'] == 2513
+    assert set(study['models']) == {'tfidf', 'transformer', 'tapt'}
+    assert 'tapt' not in json.loads(request(server, 'GET', '/api/config')[1])['models']
+    config = json.loads(request(server, 'GET', '/api/research/config')[1])
+    assert set(config['available']) == {'tfidf', 'transformer', 'tapt'}
+    assert config['models']['tapt']['thresholds']['0.7'] == pytest.approx(.6344025007)
+    payload = dict(text='The bank closed my credit card account without notice.', model='tapt', target='0.7')
+    headers = {'Content-Type':'application/json'}
+    assert request(server, 'POST', '/api/predict', json.dumps(payload), headers)[0] == 400
+    payload['model'] = 'bilstm'
+    assert request(server, 'POST', '/api/research/predict', json.dumps(payload), headers)[0] == 400
+    model = study['models']['tapt']
+    assert model['mean_equal_coverage_risk'] == pytest.approx(.19015, abs=.00001)
+    policy = model['thresholds']['0.7']
+    assert (policy['accepted'], policy['errors']) == (1802, 344)
+    assert policy['coverage'] != .7
+    assert len(study['contrasts']) == 2
+    for contrast in study['contrasts'].values():
+        assert contrast['ci97_5'][0] < 0 < contrast['ci97_5'][1]
+    assert request(server, 'GET', '/api/results/may')[0] == 404
+    assert request(server, 'GET', '/results')[0] == 200
+
+
 def test_foreign_origin_and_host_are_rejected(server):
     assert request(server, 'GET', '/', headers={'Host':'example.org'})[0] == 403
     assert request(server, 'GET', '/', headers={'Origin':'https://example.org'})[0] == 403
@@ -74,6 +115,7 @@ def test_batch_import_review_export_and_delete_over_http(tmp_path):
     try:
         assert request(port,'GET','/batch')[0]==200
         payload=dict(csv='complaint_id,narrative\nx1,My credit card was closed without any explanation.\n',model='bilstm',target='0.7')
+        assert request(port,'POST','/api/batches',json.dumps(dict(payload,model='tapt')),headers)[0]==400
         status,body=request(port,'POST','/api/batches',json.dumps(payload),headers)
         assert status==201
         batch_id=json.loads(body)['id'];endpoint='/api/batches/'+batch_id

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology | Complaint Triage Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/layout.css">
+</head>
+<body>
+<!-- navigation -->
+<main class="methods">
+  <div class="intro row">
+    <div><h1>Methodology</h1>
+      <p>When a reviewer can handle only some complaints, which predictions should the model accept?</p>
+    </div>
+    <a class="button-link" href="/results">View results →</a>
+  </div>
+  <section class="sheet block" id="policies">
+    <h2>One training cohort, two later tests</h2>
+    <p class="muted">Complaints were split by receipt date. Each evaluation used separate data to calibrate confidence, choose cutoffs and measure error.</p>
+    <div class="timeline" aria-label="Chronological data partitions and complaint counts">
+      <div class="time-head"><strong>Development</strong><span>2024</span></div>
+      <div><small>Aug – Nov</small><strong>8,963</strong>Training</div>
+      <div><small>Dec 1 – 15</small><strong>1,179</strong>Validation</div>
+      <div><small>Dec 16 – 31</small><strong>1,296</strong>Development check</div>
+      <div class="time-head"><strong>Original study</strong><span>2025</span></div>
+      <div><small>Jan 1 – 15</small><strong>1,321</strong>Calibration</div>
+      <div><small>Jan 16 – 31</small><strong>1,783</strong>Cutoff selection</div>
+      <div class="test-set"><small>February</small><strong>2,354</strong>Original test</div>
+      <div class="time-head"><strong>Follow-up study</strong><span>2025</span></div>
+      <div><small>Mar 1 – 15</small><strong>1,192</strong>Calibration</div>
+      <div><small>Mar 16 – 31</small><strong>1,298</strong>Cutoff selection</div>
+      <div class="test-set"><small>April</small><strong>2,513</strong>Independent test</div>
+    </div>
+    <p class="hint">The February findings were known before TAPT development. The follow-up fixed its models and comparisons before evaluating April. Differences between months also reflect changes in the complaints and cutoffs.</p>
+  </section>
+  <section class="sheet block">
+    <h2>What the models read</h2>
+    <p>Each model predicts one of eight recorded issue categories from an English credit card narrative in the
+      <a href="https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/">CFPB complaint archive</a>.
+      The study retained narratives with at least 20 words and selected categories using training data only.</p>
+    <p>Duplicate screening normalized numbers and redactions. Near duplicates with TF-IDF cosine similarity of at least 0.90 were filtered in chronological order, keeping earlier examples. Similar complaints can still remain.</p>
+    <dl class="model-defs">
+      <dt>TF-IDF</dt><dd>Logistic regression uses single words and word pairs from the full text. This baseline tests how far issue-specific vocabulary can take us.</dd>
+      <dt>BiLSTM</dt><dd>A bidirectional recurrent network reads the sequence in both directions. Mean and maximum pooling summarize token states for classification.</dd>
+      <dt>DistilBERT</dt><dd>A pretrained Transformer was fine-tuned on labeled complaints. Validation macro F1 selected epoch 6. All neural classifiers use up to 384 tokens, including special tokens.</dd>
+      <dt>TAPT DistilBERT</dt><dd>Task-adaptive pretraining added one epoch of masked language modeling on the training narratives. Among fine-tuning epochs within 0.01 of the best validation macro F1, epoch 4 had the lowest mean accepted error at 50%, 70% and 90% coverage.</dd>
+    </dl>
+  </section>
+  <section class="sheet block">
+    <h2>How a complaint reaches review</h2>
+    <p>Temperature scaling adjusts probability estimates on the calibration split. For each target coverage, the next split determines a confidence cutoff. The model accepts a category when its highest calibrated probability reaches that cutoff.</p>
+    <div class="case">
+      <div><h3>April example · TAPT at the 70% target</h3>
+        <p>With the March cutoff fixed at 63.44%, TAPT accepted 1,802 of 2,513 complaints. Of those accepted, 344 differed from the recorded issue.</p>
+      </div>
+      <div class="case-counts"><div><strong>71.71%</strong>Actual coverage</div><div><strong>19.09%</strong>Accepted error</div></div>
+    </div>
+    <p>Single complaint lets you try both studies separately. Original models use January settings. Research models use March settings for TAPT, DistilBERT and TF-IDF. Batch review uses only the original models.</p>
+    <a href="/?study=april">Try the research models →</a>
+  </section>
+  <section class="sheet block">
+    <h2>How to read the results</h2>
+    <p><strong>Matched coverage</strong> compares error after ranking complaints by confidence and accepting the same share for each model. The April primary measure averages error at 50%, 70% and 90% coverage. This retrospective ranking does not set a live cutoff.</p>
+    <p><strong>Frozen cutoffs</strong> show the actual workload and error when applying the earlier rules unchanged. The overall rate can conceal difficult categories. At the 70% target, TAPT made 150 errors in 186 accepted April cases labeled “Other features, terms, or problems.”</p>
+    <p><strong>Uncertainty</strong> comes from 2,000 paired bootstrap samples. February uses 95% intervals. April uses 97.5% intervals to account for the two primary comparisons. Neither study measures reviewer accuracy or cost savings.</p>
+    <a href="/results?study=april">See the independent test →</a>
+  </section>
+</main>
+<footer>Recorded issue labels can be ambiguous. This demonstration does not determine whether a complaint is valid.</footer>
+</body>
+</html>

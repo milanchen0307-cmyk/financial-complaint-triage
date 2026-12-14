@@ -6,7 +6,7 @@ This individual Applied Deep Learning project classifies English credit-card com
 
 The frozen February 2025 evaluation found no consistent Transformer advantage: macro-F1 was **0.6214 for DistilBERT and 0.6286 for TF-IDF**. Confidence-based referral reduced accepted-case error relative to random referral, but substantial errors remained. See [results and uncertainty](docs/RESULTS.md).
 
-The completed [research supplement](docs/RESEARCH_SUPPLEMENT.md) separately reports validation-only TAPT development and a prespecified April 2025 independent test. TAPT's calibrated mean accepted error was 19.01%, versus 19.66% for the original Transformer and 19.34% for TF-IDF; both primary difference intervals include zero. No model was promoted. [Reproduction instructions](docs/REPRODUCTION.md) provide isolated workspaces and a separate TAPT asset while preserving the original demo below.
+The completed [research supplement](docs/RESEARCH_SUPPLEMENT.md) separately reports validation-only TAPT development and a prespecified April 2025 independent test. TAPT's calibrated mean accepted error was 19.01%, versus 19.66% for the original Transformer and 19.34% for TF-IDF; both primary difference intervals include zero. No model was promoted. [Reproduction instructions](docs/REPRODUCTION.md) provide isolated workspaces and a separate TAPT asset while preserving the original default policies.
 
 ## Run the demonstration
 
@@ -18,11 +18,39 @@ uv run python scripts/install_assets.py ../financial-complaint-triage-models.zip
 uv run python -m demo.server --device cpu
 ```
 
-Open **http://127.0.0.1:8765** for model exploration or **http://127.0.0.1:8765/batch** for the batch review workspace. The application runs locally; no API key or external model service is required. CPU inference is supported. Omit `--device cpu` to use CUDA automatically when available. The first prediction loads and verifies model weights and may take a moment.
+Open **http://127.0.0.1:8765**. One local server provides all four pages. The application works without an API key or an external model service. Omit `--device cpu` to use CUDA automatically when available. The first prediction loads and verifies model weights and may take a moment.
+
+| Page | What to try |
+| --- | --- |
+| Single complaint (`/`) | Choose a synthetic example and change the coverage target to preview the February trade-off. Classify once or compare all three classifiers on the same text. Expand the top three probabilities to see all eight categories. |
+| Batch review (`/batch`) | Import the sample CSV, inspect flagged complaints, record review decisions and export the batch. |
+| Results (`/results`) | Switch between the original February test and the independent April test. Compare error at matched coverage, then check actual coverage under frozen cutoffs. Expand review rates by category or inspect uncertainty and calibration. |
+| Methodology (`/methodology`) | Follow the dated split diagram, review how the four models work and see a worked example of the March cutoff applied in April. |
+
+Results and Methodology work without model weights. Skip the asset installation command to browse those pages alone.
+
+### Optional research models
+
+For a live TAPT prediction, first install the original bundle for the shared tokenizer and comparator weights. Download `financial-complaint-triage-tapt.zip` from the [research release](https://github.com/milanchen0307-cmyk/financial-complaint-triage/releases/tag/research-v1.1.0). Install it separately and reload the page.
+
+```console
+uv run python scripts/install_assets.py --tapt ../financial-complaint-triage-tapt.zip
+```
+
+In **Single complaint**, choose **Research models** and then **Compare all models**. This group uses the March temperatures and cutoffs for TAPT (epoch 4), DistilBERT (epoch 6) and TF-IDF. **Original models** and **Batch review** keep the January settings for DistilBERT, BiLSTM and TF-IDF. Scores for the same classifier can change between studies because calibration changed. TAPT remains an optional research comparison. Neither study is refitted during use.
+
+<details>
+<summary>Preview the application</summary>
+
+![Single complaint with a synthetic purchase dispute and the February policy preview](docs/images/single.png)
+
+![April independent evaluation with the error curves and matched coverage comparison](docs/images/april.png)
+
+</details>
 
 Download **financial-complaint-triage-models.zip** from the [v1.0.0 release](https://github.com/milanchen0307-cmyk/financial-complaint-triage/releases/tag/v1.0.0) for live predictions. It contains the three frozen classifiers and their tokenizer/configuration, not complaint data. Its SHA-256 and inventory are recorded in [the bundle manifest](artifacts/model_bundle.json). Keep it beside the checkout or supply its actual path. Large weights are distributed as a Release asset and excluded from Git history. Without the bundle, the page still displays saved evaluation evidence and an installation message.
 
-The interface supports three frozen policy targets (50%, 70%, 90%), synthetic examples, calibrated category probabilities, the exact acceptance cutoff, truncation warnings, and saved performance charts. The target is a historical calibration-period setting, not a promise of coverage on new input. Single-complaint predictions are not saved. **Batch imports and review history are saved locally** in the ignored `data/review/workspace.sqlite3` database; neither mode logs narrative text. Do not enter identifying information. This is a localhost course demonstration, not a production service.
+The interface supports three frozen policy targets (50%, 70%, 90%), synthetic examples, calibrated category probabilities, the exact acceptance cutoff, truncation warnings, and saved performance charts. Each target was set on a separate threshold-selection period. Coverage on new complaints can vary. Single-complaint predictions are not saved. **Batch imports and review history are saved locally** in the ignored `data/review/workspace.sqlite3` database; neither mode logs narrative text. Do not enter identifying information. This is a localhost course demonstration, not a production service.
 
 ## Batch review workflow
 

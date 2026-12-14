@@ -15,7 +15,7 @@ Use Python 3.12, Git, and the locked environment:
 uv sync --locked --python 3.12
 ```
 
-Full neural replay and TAPT training require an NVIDIA CUDA environment. The historical runs used a GeForce RTX 4060 Laptop GPU, PyTorch 2.8.0 and Transformers 4.57.1. CPU support applies to the original demo, not these research runners. Allow several GB of disk space for archives, isolated workspaces and checkpoints. TAPT retains both eight-epoch trajectories, so its storage is larger than frozen-model inference.
+Full neural replay and TAPT training require an NVIDIA CUDA environment. The historical runs used a GeForce RTX 4060 Laptop GPU, PyTorch 2.8.0 and Transformers 4.57.1. The local demonstration supports CPU inference, including the optional TAPT comparison described in the [README](../README.md#optional-research-models). The full research runners require CUDA. Allow several GB of disk space for archives, isolated workspaces and checkpoints. TAPT retains both eight-epoch trajectories, so its storage is larger than frozen-model inference.
 
 Download these two archives and place them beside your repository checkout:
 

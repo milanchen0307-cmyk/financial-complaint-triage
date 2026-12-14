@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results | Complaint Triage Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/shared.js" defer></script><script src="/results.js" defer></script>
+  <link rel="stylesheet" href="/layout.css">
+</head>
+<body>
+<!-- navigation -->
+<main>
+  <div class="intro row">
+    <div><h1>Results</h1><p id="period" role="status">Loading saved evaluation...</p></div>
+    <nav class="periods" aria-label="Test period">
+      <a id="february" href="/results">February · Original</a>
+      <a id="april" href="/results?study=april">April · Independent</a>
+    </nav>
+  </div>
+  <div id="study" hidden>
+    <section class="sheet evidence">
+      <div class="graph">
+        <h2>Error by automatic coverage</h2>
+        <div id="legend"></div>
+        <div id="risk-chart"></div>
+      </div>
+      <div class="analysis">
+        <h2 id="finding"></h2>
+        <p id="interpretation"></p>
+        <h3>Error at matched coverage</h3>
+        <div id="matched"></div>
+        <p class="hint">Lower is better. Each column compares models accepting the same share of complaints, ranked by confidence.</p>
+      </div>
+    </section>
+    <section class="sheet block" id="policies">
+      <div class="row">
+        <div><h2>Frozen cutoffs</h2><p class="muted" id="cutoff-explanation"></p></div>
+        <fieldset><legend>Coverage target</legend>
+          <div class="segments" id="target">
+            <label><input type="radio" name="coverage" value="0.5">50%</label>
+            <label><input type="radio" name="coverage" value="0.7" checked>70%</label>
+            <label><input type="radio" name="coverage" value="0.9">90%</label>
+          </div>
+        </fieldset>
+      </div>
+      <div id="fixed"></div>
+      <p class="hint">Error counts use the recorded issue labels. Random review shows the expected error if referrals were chosen at random.</p>
+      <details id="categories">
+        <summary>Review rates by category</summary>
+        <label for="category-model">Model</label><select id="category-model"></select>
+        <p id="category-summary" class="hint"></p>
+        <div id="category-table"></div>
+        <p class="hint">Groups use the recorded category. A dash indicates that no cases were accepted. Review outcomes are unknown.</p>
+      </details>
+    </section>
+    <section class="sheet block">
+      <h2>How certain are the differences?</h2>
+      <p class="muted" id="uncertainty-note"></p>
+      <div id="intervals"></div>
+      <p class="hint">Paired bootstrap with 2,000 resamples. Every interval includes zero. These tests do not establish equivalence.</p>
+    </section>
+    <section class="sheet block">
+      <h2>Classification and calibration</h2>
+      <p class="muted">Accuracy and macro F1 include every complaint. Expected calibration error (ECE) measures the gap between confidence and observed accuracy across score bins. Lower ECE indicates closer agreement.</p>
+      <div id="metrics"></div>
+      <p class="hint" id="study-note"></p>
+      <a class="method-link" href="/methodology">Explore the methodology →</a>
+      <details id="figures"><summary>Original February figures</summary>
+        <div class="figure-links"><a href="/figures/risk_coverage.png">Risk and coverage</a>
+          <a href="/figures/reliability.png">Reliability diagram</a>
+          <a href="/figures/category_review.png">Category review rates</a></div>
+      </details>
+    </section>
+  </div>
+</main>
+<footer>Saved CFPB credit card complaint results. Live predictions and batch reviews do not change these figures.</footer>
+</body>
+</html>

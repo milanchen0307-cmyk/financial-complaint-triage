@@ -13,14 +13,22 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def install(root, archive):
+def install(root, archive, *, tapt=False):
     root, archive = Path(root).resolve(), Path(archive).resolve()
-    bundle = json.loads((root/'artifacts/model_bundle.json').read_text())
-    files = json.loads((root/'artifacts/frozen_manifest.json').read_text())['files']
+    if tapt:
+        bundle = json.loads((root/'artifacts/tapt_bundle.json').read_text())
+        pinned = json.loads((root/'results/april/model_manifest.json').read_text())
+        model = pinned['models']['tapt']
+        files = {model: pinned['files'][model]}
+        if bundle['files'] != files:
+            raise ValueError('TAPT bundle does not match the April checkpoint')
+    else:
+        bundle = json.loads((root/'artifacts/model_bundle.json').read_text())
+        files = json.loads((root/'artifacts/frozen_manifest.json').read_text())['files']
+        if set(bundle['contents']) != set(files):
+            raise ValueError('Bundle manifest does not match the frozen assets')
     if digest(archive) != bundle['sha256']:
         raise ValueError('Bundle checksum mismatch')
-    if set(bundle['contents']) != set(files):
-        raise ValueError('Bundle manifest does not match the frozen assets')
     # Stage all files before changing the installation. Never overwrite other weights.
     with tempfile.TemporaryDirectory(prefix='triage-assets-', dir=root) as staging:
         staging = Path(staging)
@@ -51,8 +59,9 @@ def install(root, archive):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('bundle', type=Path)
+    parser.add_argument('--tapt', action='store_true', help='Install the separate research checkpoint')
     args = parser.parse_args()
-    install(Path(__file__).resolve().parents[1], args.bundle)
+    install(Path(__file__).resolve().parents[1], args.bundle, tapt=args.tapt)
     print('Verified frozen model assets are ready.')
 
 

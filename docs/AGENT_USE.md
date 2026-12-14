@@ -1,6 +1,6 @@
 # Use of coding agents
 
-Coding-agent assistance was used for project scoping, Python/PyTorch implementation, data-pipeline checks, experimental orchestration, result summarization, related-work drafting, and the local demonstration interface. Codex performed implementation and verification work. Claude was consulted during early idea exploration; no experimental result in this repository is attributed to Claude.
+Coding-agent assistance was used for project scoping, Python/PyTorch implementation, data-pipeline checks, experimental orchestration, result summarization, related-work drafting, and the local demonstration interface. Codex performed implementation and verification work. Claude contributed to early idea exploration and reviewed the interface design. Experimental results come from the saved evaluations.
 
 ## Concrete contributions
 
@@ -8,6 +8,8 @@ Coding-agent assistance was used for project scoping, Python/PyTorch implementat
 - Running the bounded validation experiments and organizing model comparisons without changing the final-test partition for tuning.
 - Building an inference-only interface with fixed policy presets, checksum-verified assets, and saved aggregate evidence.
 - Extending the interface with CSV import, persistent local review, version-checked human decisions, and traceable exports while keeping model outputs unchanged.
+- Reviewing how to connect prediction, batch review and research results. Claude suggested text navigation, aligned figures and a coverage explanation that changes with the selected target. The demo uses synthetic examples to keep test narratives out of the live workflow.
+- Separating the optional research predictions from the batch workflow and checking that each study references its published cutoffs.
 - Drafting documentation and locating primary literature for the related-work section.
 
 ## Review and limitations

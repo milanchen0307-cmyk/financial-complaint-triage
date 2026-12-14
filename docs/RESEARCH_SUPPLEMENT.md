@@ -1,6 +1,6 @@
 # TAPT development and independent April evaluation
 
-The original February experiment and local demonstration remain unchanged. This supplement separates subsequent validation exploration from a later, prespecified independent test. The April results do not establish a clear TAPT advantage, and no candidate was promoted into the application.
+The February experiment and the default demonstration policies remain unchanged. This supplement separates subsequent validation exploration from a later, prespecified independent test. The April results do not establish a clear TAPT advantage, and TAPT remains an optional single-complaint research comparison.
 
 ## Three stages, three different interpretations
 
@@ -34,4 +34,4 @@ April compares the original **epoch 6** release with TAPT **epoch 4**. It does n
 - `triage/followup*.py` and `scripts/run_followup_locked.py`: fixed-model inference, separate calibration/threshold periods, committed test gates, paired evaluation and reporting.
 - [Reproduction instructions](REPRODUCTION.md): fresh isolated workspaces, official archives, separate pinned model assets and explicit limits.
 
-The source/math of the study is retained, with packaging adaptations described in the reproduction guide. Raw narratives, complaint IDs, record-level predictions, private freeze ledgers, personal drafts and local release-check scripts are not included. The original demo continues to use its original three models and original policy manifest; it does not train or load TAPT.
+The source/math of the study is retained, with packaging adaptations described in the reproduction guide. Raw narratives, complaint IDs, record-level predictions, private freeze ledgers, personal drafts and local release-check scripts are not included. The default demo and batch workflow use their original policy manifest. In Single complaint, Research models reads the March policies and supports the separately distributed TAPT checkpoint. No live input enters the study.
