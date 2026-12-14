@@ -7,6 +7,12 @@
 3. **Replay the April comparison:** reconstruct the same ordered populations from official archives, install the three fixed weights, fit March-only policies, commit a new seal, and evaluate April. This is a reproduction of an already observed test, not new independent evidence.
 4. **Repeat TAPT training:** reconstruct only the original development data in a different workspace and run the bounded training procedure. This optional run may differ numerically across hardware. It does not replace the published candidate or enter the fixed April replay.
 
+## Verify the published diagnostics
+
+After setup, run `uv run python -m pytest -q tests/test_review_analysis.py` from the repository root. These checks need only tracked files. They reconcile error totals, category shares and score bins in both studies. No complaint archive, training run or model download is needed.
+
+Run `uv run python -m demo.server --device cpu` and open `http://127.0.0.1:8765/results?study=april&model=tapt&target=0.7`. Under **Frozen cutoffs**, verify that 404 of 748 errors were referred and 344 remained in the accepted set. Change the target to inspect the other frozen policies. The matched-coverage comparison and high-confidence diagnostic remain unchanged. See the [definitions and independent denominators](REVIEW_ANALYSIS.md).
+
 ## Setup and assets
 
 Use Python 3.12, Git, and the locked environment:

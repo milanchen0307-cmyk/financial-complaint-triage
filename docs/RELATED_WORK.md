@@ -1,5 +1,13 @@
 # Related work
 
+## Financial complaint classification and review
+
+[Roumeliotis, Tselikas and Nasiopoulos (2025)](https://doi.org/10.3390/electronics14061070) compare zero-shot language models on five financial classes using CFPB complaint text. Here the product is already known. Distinguishing eight issues within credit cards can require separating complaints that mention the same purchase, fee or bill. We evaluate a supervised lexical baseline alongside neural models and examine where each sends uncertain cases.
+
+[Gao et al. (2026)](https://doi.org/10.3390/app16125992) use CFPB resolution outcomes to distinguish relief from closure with explanation and study synthetic text and labeling quality. Our target is the recorded issue at intake. A disagreement with that label says nothing about entitlement to relief. Synthetic examples illustrate the interface and contribute no observations to the reported tests.
+
+[Cha et al. (2026)](https://doi.org/10.1186/s43093-026-01021-2) evaluate how many subsequent late responses a limited review queue could identify using temporally separated CFPB records. Our queue targets a different event, disagreement between the predicted issue and the recorded issue. The [review analysis](REVIEW_ANALYSIS.md) therefore pairs the fraction referred with the fraction of classification errors captured and shows the errors left in automatic decisions. Differences in targets, cohorts and evaluation protocols preclude direct score comparisons with these studies.
+
 ## Text classification and the choice of baselines
 
 Wang and Manning (2012) show that apparently simple word-feature classifiers can be strong text-classification baselines, and that feature choices and task type matter. Their experiments concern NB/SVM variants and sentiment/topic datasets, not this project's logistic regression or CFPB complaints. The relevant lesson is methodological: a pretrained model should be compared with a carefully specified lexical baseline, rather than assumed to be superior. Here the baseline is word unigram/bigram TF-IDF with class-weighted logistic regression. [Paper](https://aclanthology.org/P12-2018/)
