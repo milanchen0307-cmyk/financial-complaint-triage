@@ -151,6 +151,7 @@ function selectMode(isResearch) {
   $('original-mode').setAttribute('aria-pressed', String(!research));
   $('research-mode').setAttribute('aria-pressed', String(research));
   $('research-note').hidden = !research;
+  $('original-note').hidden = research;
   $('asset-note').hidden = true;
   $('preview-chart').replaceChildren();
   delete $('preview-chart').dataset.policy;

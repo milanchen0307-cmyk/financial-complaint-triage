@@ -44,13 +44,30 @@
         </fieldset>
       </div>
       <div id="fixed"></div>
-      <p class="hint">Error counts use the recorded issue labels. Random review shows the expected error if referrals were chosen at random.</p>
+      <p class="hint">Random acceptance gives the expected error rate if the same number of complaints were accepted without using confidence. Actual coverage varies by model.</p>
+      <div class="row audit-heading">
+        <div><h2>What reaches the review queue?</h2><p class="muted" id="audit-policy"></p></div>
+        <div><label for="category-model">Inspect model</label><select id="category-model"></select></div>
+      </div>
+      <div class="audit-grid" aria-live="polite">
+        <div>
+          <h3>Share of model errors sent to review</h3>
+          <div id="capture-bars"></div>
+          <p id="capture-summary"></p>
+          <p class="hint">A referral gives a reviewer a chance to catch an error. We do not know how many they would correct.</p>
+        </div>
+        <div>
+          <h3>Largest source of automatic errors</h3>
+          <p id="leading-category"></p>
+          <div id="share-bars"></div>
+          <p id="share-summary"></p>
+        </div>
+      </div>
       <details id="categories">
-        <summary>Review rates by category</summary>
-        <label for="category-model">Model</label><select id="category-model"></select>
+        <summary>Review rates and error shares for all eight categories</summary>
         <p id="category-summary" class="hint"></p>
         <div id="category-table"></div>
-        <p class="hint">Groups use the recorded category. A dash indicates that no cases were accepted. Review outcomes are unknown.</p>
+        <p class="hint">Groups use recorded issues. Error rate uses accepted cases within each group. Error share uses all accepted errors across groups. A dash indicates an empty denominator.</p>
       </details>
     </section>
     <section class="sheet block">
@@ -63,6 +80,9 @@
       <h2>Classification and calibration</h2>
       <p class="muted">Accuracy and macro F1 include every complaint. Expected calibration error (ECE) measures the gap between confidence and observed accuracy across score bins. Lower ECE indicates closer agreement.</p>
       <div id="metrics"></div>
+      <h3 class="confidence-heading">Mistakes at 80% confidence or higher</h3>
+      <p class="muted">These counts pool the top two calibrated score bins across the entire study. The coverage selector does not change this diagnostic.</p>
+      <div id="confident-errors"></div>
       <p class="hint" id="study-note"></p>
       <a class="method-link" href="/methodology">Explore the methodology →</a>
       <details id="figures"><summary>Original February figures</summary>

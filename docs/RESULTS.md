@@ -1,5 +1,7 @@
 # Results
 
+The [review analysis](REVIEW_ANALYSIS.md) breaks down which errors entered the review queue and which remained in automatic decisions, separately for each study.
+
 This page preserves the original February evaluation. See the separate [research supplement](RESEARCH_SUPPLEMENT.md) for subsequent validation-only TAPT exploration and the independent April test; the two test periods must not be pooled or interpreted as before/after improvement.
 
 ## Main finding: useful referral, no consistent Transformer advantage

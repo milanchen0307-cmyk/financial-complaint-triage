@@ -7,6 +7,7 @@ import re
 from urllib.parse import urlsplit
 
 from demo.batch import BatchService, Conflict
+from demo.review_analysis import review_analysis
 from demo.runtime import Runtime, research_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,8 +25,11 @@ def saved_study(april=False):
         keys = ('tfidf_full', 'bilstm', 'transformer_tuned')
         paired = obj['comparisons']['transformer_tuned/calibrated minus tfidf_full/calibrated']
         contrasts = {key: value['equal_coverage_risk_delta'] for key, value in paired.items()}
+    models = {k: obj['models'][k]['calibrated'] for k in keys}
+    for model in models.values():
+        model['review_analysis'] = review_analysis(model)
     return dict(n=obj['n'], period='April 2025' if april else obj['period'],
-                models={k: obj['models'][k]['calibrated'] for k in keys},
+                models=models,
                 raw_ece={k: obj['models'][k]['raw']['probability']['ece'] for k in keys},
                 contrasts=contrasts)
 

@@ -50,6 +50,17 @@ function render() {
   $('batch-policy').textContent=`${p.title} | Target: ${percent(Number(p.target))} | Frozen cutoff: ${percent(p.threshold)} | Imported ${dateText(batch.created_at)}`;
   $('batch-progress').max=batch.total; $('batch-progress').value=batch.total-pending;
   $('progress-text').textContent=`${batch.total-pending} / ${batch.total} processed${batch.counts.error ? ' (including errors)' : ''}`;
+  const referrals=batch.records.filter(r=>r.prediction?.accepted===false);
+  const completed=referrals.filter(r=>r.reviewed_at).length;
+  const remaining=referrals.length-completed;
+  const reviewProgress=$('review-progress');
+  reviewProgress.max=referrals.length || 1;
+  if(pending) reviewProgress.removeAttribute('value');
+  else reviewProgress.value=completed;
+  reviewProgress.hidden=!pending && !referrals.length;
+  $('remaining-reviews').textContent=referrals.length
+    ? `${completed} / ${referrals.length} reviewed · ${remaining} remaining${pending ? ' so far' : ''}`
+    : pending ? 'Waiting for referrals' : 'No referrals among classified complaints';
   $('batch-counts').replaceChildren();
   for(const [key,label] of [['auto_classified','automatic'],['needs_review','need review'],['reviewed','reviewed with category'],['unable_to_determine','unable to determine'],['out_of_scope','out of scope'],['error','errors']]) {
     const item=element('span'); item.append(element('strong',batch.counts[key]),document.createTextNode(label)); $('batch-counts').append(item);
@@ -62,17 +73,40 @@ function render() {
   renderRows();renderDetail();
 }
 
-function renderRows() {
+function filteredRecords() {
   const filter=$('status-filter').value;
-  const records=batch.records.filter(r=>filter==='all' || r.status===filter || (filter==='pending' && ['queued','processing'].includes(r.status)));
+  return batch.records.filter(r=>filter==='all' || r.status===filter || (filter==='pending' && ['queued','processing'].includes(r.status)));
+}
+
+function nextRecord(records) {
+  return records.find(r=>r.row_id>selectedRow) || records.find(r=>r.row_id!==selectedRow);
+}
+
+function selectRecord(record, advance=false) {
+  if(saving || !record || record.row_id===selectedRow) return;
+  const current=selectedRecord();
+  if(current?.prediction) {
+    const outcome=outcomeNames[current.status] ? current.status : 'categorized';
+    const dirty=$('review-note').value!==current.review_note || $('review-outcome').value!==outcome ||
+      (outcome==='categorized' && $('final-category').value!==(current.final_category || current.prediction.category));
+    if(dirty && !confirm('Discard unsaved changes and open another complaint?')) return;
+  }
+  selectionEpoch++;selectedRow=record.row_id;detailKey='';renderRows();renderDetail();
+  if(advance || matchMedia('(max-width:950px)').matches) {
+    $('record-id').focus({preventScroll:true});
+    $('review-panel').scrollIntoView({block:'start'});
+  }
+}
+$('next-record').onclick=()=>selectRecord(nextRecord(filteredRecords()),true);
+
+function renderRows() {
+  const records=filteredRecords();
+  $('next-record').disabled=saving || !nextRecord(records);
   $('record-rows').replaceChildren();$('filter-empty').hidden=records.length>0;
   for(const record of records) {
     const row=element('tr');if(record.row_id===selectedRow) row.className='selected';
     const main=element('td'), button=element('button',record.complaint_id,'record-button');button.type='button';
-    button.addEventListener('click',()=>{
-      selectionEpoch++;selectedRow=record.row_id;detailKey='';renderRows();renderDetail();
-      if(matchMedia('(max-width:950px)').matches) $('review-panel').scrollIntoView({block:'start'});
-    });
+    button.addEventListener('click',()=>selectRecord(record));
     main.append(button,element('span',record.prediction?.category || 'Awaiting prediction','record-category'));
     const status=element('td');status.append(badge(record.status));
     const confidence=element('td',record.prediction ? percent(record.prediction.confidence) : '--');
@@ -97,6 +131,15 @@ function renderDetail() {
     $('original-category').textContent=prediction.category;
     $('original-score').textContent=`Calibrated confidence: ${percent(prediction.confidence)} | Cutoff: ${percent(prediction.threshold)}`;
     $('original-route').textContent=prediction.decision;
+    const scores=$('batch-scores');
+    scores.replaceChildren();
+    for(const {label,probability} of (prediction.probabilities || []).slice(0,3)) {
+      const item=element('li');
+      item.append(element('span',label),element('strong',percent(probability)));
+      item.style.setProperty('--score',100*probability+'%');
+      scores.append(item);
+    }
+    $('score-breakdown').hidden=!scores.childElementCount;
     $('record-truncated').hidden=!prediction.truncated;
     $('final-category').replaceChildren(...batch.policy.labels.map(label=>new Option(label,label)));
     $('final-category').value=r.final_category || prediction.category;
@@ -161,7 +204,7 @@ $('review-form').addEventListener('submit',async event=>{
   const outcome=$('review-outcome').value;
   const payload={category:outcome==='categorized' ? $('final-category').value : null,outcome,note:$('review-note').value,version:record.version};
   selectionEpoch++;
-  saving=true;$('save-review').disabled=true;
+  saving=true;$('save-review').disabled=true;$('next-record').disabled=true;
   try {
     const updated=await api(`/api/batches/${batchId}/records/${rowId}/review`,payload);
     if(batch?.id===batchId) { batch=updated;render();if(selectedRow===rowId) message('review', 'Review saved. The original model prediction is unchanged.'); }
@@ -176,7 +219,10 @@ $('review-form').addEventListener('submit',async event=>{
         message('review', 'Another review changed this record. Latest history loaded. Your draft is retained. Inspect it before saving again.', true);
       }
     } else if(batch?.id===batchId && selectedRow===rowId) message('review', error.message, true);
-  } finally { saving=false;$('save-review').disabled=false; }
+  } finally {
+    saving=false;$('save-review').disabled=false;
+    if(batch) $('next-record').disabled=!nextRecord(filteredRecords());
+  }
 });
 $('retry-errors').addEventListener('click',async()=>{
   if(!batch) return;

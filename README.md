@@ -23,11 +23,13 @@ Open **http://127.0.0.1:8765**. One local server provides all four pages. The ap
 | Page | What to try |
 | --- | --- |
 | Single complaint (`/`) | Choose a synthetic example and change the coverage target to preview the February trade-off. Classify once or compare all three classifiers on the same text. Expand the top three probabilities to see all eight categories. |
-| Batch review (`/batch`) | Import the sample CSV, inspect flagged complaints, record review decisions and export the batch. |
-| Results (`/results`) | Switch between the original February test and the independent April test. Compare error at matched coverage, then check actual coverage under frozen cutoffs. Expand review rates by category or inspect uncertainty and calibration. |
+| Batch review (`/batch`) | Import the sample CSV, filter to **Needs review** and inspect the three highest calibrated probabilities. Save a decision and use **Show next complaint** within the filter. Export the batch to CSV. |
+| Results (`/results`) | Compare models at matched coverage in February or April. Choose a frozen policy target and inspect [error capture, category shares and high-confidence errors](docs/REVIEW_ANALYSIS.md). |
 | Methodology (`/methodology`) | Follow the dated split diagram, review how the four models work and see a worked example of the March cutoff applied in April. |
 
 Results and Methodology work without model weights. Skip the asset installation command to browse those pages alone.
+
+Classification progress counts processed rows, including errors. Required reviews count only complaints originally referred by the model. Assigning a category, marking a complaint as unable to determine or flagging it as out of scope completes one review. Revisions and optional checks on automatic decisions do not increase this count.
 
 ### Optional research models
 
@@ -37,7 +39,7 @@ For a live TAPT prediction, first install the original bundle for the shared tok
 uv run python scripts/install_assets.py --tapt ../financial-complaint-triage-tapt.zip
 ```
 
-In **Single complaint**, choose **Research models** and then **Compare all models**. This group uses the March temperatures and cutoffs for TAPT (epoch 4), DistilBERT (epoch 6) and TF-IDF. **Original models** and **Batch review** keep the January settings for DistilBERT, BiLSTM and TF-IDF. Scores for the same classifier can change between studies because calibration changed. TAPT remains an optional research comparison. Neither study is refitted during use.
+In **Single complaint**, choose **Research models** and then **Compare 3 models**. This group uses the March temperatures and cutoffs for TAPT (epoch 4), DistilBERT (epoch 6) and TF-IDF. **Original models** and **Batch review** keep the January settings for DistilBERT, BiLSTM and TF-IDF. Scores for the same classifier can change between studies because calibration changed. TAPT remains an optional research comparison. Neither study is refitted during use.
 
 <details>
 <summary>Preview the application</summary>

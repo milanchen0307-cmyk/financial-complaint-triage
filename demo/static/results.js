@@ -15,13 +15,42 @@ function label(key) {
   return name;
 }
 
+function bar(title, value) {
+  const row = node('div', null, 'audit-bar');
+  row.append(node('span', title), node('strong', pct(value)));
+  row.style.setProperty('--score', (100 * (value ?? 0)) + '%');
+  return row;
+}
+
+function renderReview(model, key, target) {
+  const policy = model.thresholds[target];
+  const analysis = model.review_analysis;
+  const review = analysis.policies[target];
+  const shares = review.category_shares;
+  $('audit-policy').textContent = names[key] + ' · ' + month + ' · ' + percent(Number(target), 0) +
+    ' target · ' + count(review.referred) + ' of ' + count(model.n) + ' referred';
+  $('capture-bars').replaceChildren(bar('Confidence policy', review.capture_rate),
+    bar('Random selection (expected)', review.referred / model.n));
+  $('capture-summary').textContent = count(review.captured) + ' of ' + count(analysis.total_errors) +
+    ' model errors went to review. A random queue of the same size would contain about ' +
+    count(Math.round(review.expected_random_errors)) + ' errors on average.';
+  const [issue, group] = Object.entries(policy.per_category).sort((a,b) => b[1].errors - a[1].errors)[0];
+  $('leading-category').textContent = issue;
+  $('share-bars').replaceChildren(bar('Share of accepted cases', shares[issue].workload),
+    bar('Share of accepted errors', shares[issue].errors));
+  $('share-summary').textContent = count(group.errors) + ' of ' + count(policy.errors) +
+    ' automatic errors came from this recorded category. Within it, ' + count(group.errors) +
+    ' of ' + count(group.accepted) + ' accepted cases were misclassified (' + pct(group.risk) + ').';
+  return shares;
+}
+
 function renderPolicies(models) {
   const target = document.querySelector('input[name=coverage]:checked').value;
   const key = $('category-model').value;
   query.set('target', target);
   query.set('model', key);
   history.replaceState(null, '', '/results?' + query.toString() + location.hash);
-  table('fixed', ['Model', 'Cutoff', 'Actual coverage', 'Accepted', 'Errors', 'Accepted error', 'Random review'],
+  table('fixed', ['Model', 'Cutoff', 'Actual coverage', 'Accepted', 'Errors', 'Accepted error', 'Error if accepted at random'],
     Object.entries(models).map(([id, m]) => {
       const p = m.thresholds[target];
       return [label(id), pct(p.threshold), pct(p.coverage), count(p.accepted), count(p.errors),
@@ -29,13 +58,14 @@ function renderPolicies(models) {
     }));
   const categories = models[key].thresholds[target].per_category;
   const policy = models[key].thresholds[target];
+  const shares = renderReview(models[key], key, target);
   $('category-summary').textContent = names[key] + ' sent ' + count(models[key].n - policy.accepted) +
     ' complaints to review. The table lists the most frequently referred categories first.';
-  table('category-table', ['Recorded issue', 'Total', 'Review rate', 'Accepted', 'Errors', 'Accepted error'],
+  table('category-table', ['Recorded issue', 'Total', 'Review rate', 'Accepted', 'Case share', 'Errors', 'Error rate', 'Error share'],
     Object.entries(categories).sort((a,b) => b[1].review_rate - a[1].review_rate).map(([category, p]) => {
       const rate = node('span', pct(p.review_rate), 'review-rate');
       rate.style.setProperty('--rate', pct(p.review_rate));
-      return [category, p.n, rate, p.accepted, p.errors, pct(p.risk)];
+      return [category, p.n, rate, p.accepted, pct(shares[category].workload), p.errors, pct(p.risk), pct(shares[category].errors)];
     }));
 }
 
@@ -75,6 +105,11 @@ function renderStudy({n, models, contrasts, raw_ece}) {
     ]));
   table('metrics', ['Model', 'Accuracy', 'Macro F1', 'Raw ECE', 'Calibrated ECE'],
     entries.map(([key, m]) => [label(key), pct(m.accuracy), m.macro_f1.toFixed(4), pct(raw_ece[key]), pct(m.probability.ece)]));
+  table('confident-errors', ['Model', 'Cases at 80% or higher', 'Errors', 'Error rate in this group'],
+    entries.map(([key, m]) => {
+      const h = m.review_analysis.high_confidence;
+      return [label(key), count(h.n), count(h.errors), pct(h.risk)];
+    }));
   $('study-note').textContent = april ?
     'Task-adaptive pretraining (TAPT) continued masked language modeling on training narratives before fine-tuning DistilBERT. Try this comparison in Single complaint under Research models. Batch review always uses the original January policies.' :
     'TF-IDF uses logistic regression. BiLSTM and DistilBERT are neural classifiers. These three models use January policies in the default workspace and in batch review.';
