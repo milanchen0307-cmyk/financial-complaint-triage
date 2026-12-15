@@ -4,7 +4,7 @@ const percent = (v, digits = 1) => v == null ? '—' : (100 * v).toFixed(digits)
 const names = {tfidf_full:'TF-IDF', tfidf:'TF-IDF', bilstm:'BiLSTM',
   transformer_tuned:'DistilBERT', transformer:'DistilBERT', tapt:'TAPT'};
 const colors = {tfidf_full:'#344d82', tfidf:'#344d82', bilstm:'#ad551e',
-  transformer_tuned:'#00776e', transformer:'#00776e', tapt:'#ad551e'};
+  transformer_tuned:'#1683db', transformer:'#1683db', tapt:'#ad551e'};
 
 async function getJSON(url, options) {
   const response = await fetch(url, options);
@@ -76,8 +76,8 @@ function drawRiskChart(id, models, policy) {
   for (const [key, model] of Object.entries(models)) {
     const points = model.curve.filter(p => p.coverage >= .2);
     const path = 'M' + points.map(p => x(p.coverage).toFixed(2)+','+y(p.risk).toFixed(2)).join('L');
-    if (policy) add('path', {d:path+'L'+right+','+bottom+'H'+left+'Z', fill:'#d9eee9'});
-    add('path', {d:path, fill:'none', stroke:policy ? '#00776e' : colors[key],
+    if (policy) add('path', {d:path+'L'+right+','+bottom+'H'+left+'Z', fill:'#ddecfc'});
+    add('path', {d:path, fill:'none', stroke:policy ? '#1683db' : colors[key],
       'stroke-width':policy ? 2.4 : 2, 'stroke-linejoin':'round'});
     if (!policy) {
       for (const [target, risk] of Object.entries(model.equal_coverage_risk)) {
@@ -87,8 +87,8 @@ function drawRiskChart(id, models, policy) {
   }
   if (policy) {
     const cx = x(policy.coverage), cy = y(policy.risk);
-    add('line', {x1:cx,x2:cx,y1:cy,y2:bottom,stroke:'#006b62','stroke-dasharray':'4 3'});
-    add('circle', {cx,cy,r:5.5,fill:'#00776e',stroke:'white','stroke-width':2});
+    add('line', {x1:cx,x2:cx,y1:cy,y2:bottom,stroke:'#185fb4','stroke-dasharray':'4 3'});
+    add('circle', {cx,cy,r:5.5,fill:'#1683db',stroke:'white','stroke-width':2});
     add('text', {x:cx-8,y:cy-12,'text-anchor':'end',class:'point-label'}, percent(policy.risk)+' error');
   }
   $(id).replaceChildren(svg);

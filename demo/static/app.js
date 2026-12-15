@@ -78,7 +78,7 @@ function showDecision(p) {
   $('category').textContent = p.category;
   $('confidence').textContent = percent(p.confidence, 2);
   $('confidence-fill').style.width = percent(p.confidence, 3);
-  $('confidence-fill').style.background = p.accepted ? 'var(--teal)' : 'var(--amber)';
+  $('confidence-fill').style.background = p.accepted ? 'var(--accent)' : 'var(--amber)';
   $('cutoff-marker').style.left = percent(p.threshold, 3);
   $('cutoff-label').textContent = 'Frozen cutoff ' + percent(p.threshold, 2) + ' · ' +
     (p.accepted ? 'Confidence meets the cutoff.' : 'A reviewer should check this suggestion.');
